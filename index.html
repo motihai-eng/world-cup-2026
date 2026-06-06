@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>⚽ גביע העולם FIFA 2026 ⚽</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Heebo', -apple-system, 'Arial', sans-serif;
+    background: #1a8a2e;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 58px, rgba(255,255,255,0.07) 58px, rgba(255,255,255,0.07) 60px),
+      repeating-linear-gradient(90deg, transparent, transparent 58px, rgba(255,255,255,0.07) 58px, rgba(255,255,255,0.07) 60px);
+    color: #1a1a2e;
+    min-height: 100vh;
+    direction: rtl;
+  }
+
+  /* ── Header ── */
+  header {
+    background: linear-gradient(135deg, #FFD700 0%, #FF8C00 40%, #FF4500 100%);
+    padding: 20px 24px 16px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.05) 10px, rgba(255,255,255,0.05) 20px);
+  }
+  .header-inner { position: relative; z-index: 1; }
+  .trophy-big {
+    font-size: 64px;
+    display: inline-block;
+    animation: bounce 1.5s infinite;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  header h1 {
+    font-size: 32px; font-weight: 900; color: #fff;
+    text-shadow: 2px 3px 0 rgba(0,0,0,0.25);
+    letter-spacing: 1px; margin-top: 4px;
+  }
+  header p {
+    font-size: 14px; color: rgba(255,255,255,0.9);
+    margin-top: 4px; font-weight: 700;
+  }
+  .balls-row {
+    display: flex; justify-content: center; gap: 8px; margin-top: 10px; font-size: 18px;
+  }
+
+  /* ── Flag parade ── */
+  .flag-parade-wrap {
+    background: rgba(0,0,0,0.25);
+    padding: 8px 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .flag-parade {
+    display: inline-flex; gap: 12px;
+    animation: scroll-flags 30s linear infinite;
+    font-size: 26px;
+  }
+  .flag-parade:hover { animation-play-state: paused; }
+  @keyframes scroll-flags {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* ── Nav ── */
+  nav {
+    display: flex; gap: 8px; padding: 12px 16px;
+    background: rgba(0,0,0,0.3);
+    overflow-x: auto; white-space: nowrap;
+    backdrop-filter: blur(4px);
+    border-bottom: 3px solid rgba(255,255,255,0.15);
+  }
+  nav button {
+    padding: 9px 18px; border-radius: 50px;
+    border: 2px solid rgba(255,255,255,0.4);
+    background: rgba(255,255,255,0.15);
+    color: #fff;
+    cursor: pointer; font-size: 13px; font-weight: 700;
+    transition: all .2s; white-space: nowrap;
+    font-family: 'Heebo', sans-serif;
+  }
+  nav button:hover { background: rgba(255,255,255,0.3); transform: scale(1.05); }
+  nav button.active {
+    background: #FFD700; color: #1a1a2e;
+    border-color: #FFD700;
+    box-shadow: 0 3px 12px rgba(255,215,0,0.5);
+  }
+
+  /* ── Container ── */
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px 16px; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* ── Cards base ── */
+  .card {
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+  }
+
+  /* ── Stats row ── */
+  .stats-row {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 12px;
+    margin-bottom: 20px;
+  }
+  .stat-card {
+    background: #fff; border-radius: 16px;
+    padding: 16px 12px; text-align: center;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    border-top: 5px solid var(--color, #FFD700);
+    transition: transform .2s;
+  }
+  .stat-card:hover { transform: translateY(-3px); }
+  .stat-card .num { font-size: 36px; font-weight: 900; color: var(--color, #FFD700); line-height: 1; }
+  .stat-card .label { font-size: 12px; color: #666; margin-top: 4px; font-weight: 700; }
+
+  /* ── Info box ── */
+  .info-box {
+    background: #fff; border-radius: 16px;
+    padding: 20px 24px; margin-bottom: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+    border-right: 6px solid var(--accent, #FFD700);
+  }
+  .info-box h3 { font-size: 18px; font-weight: 900; color: #1a1a2e; margin-bottom: 12px; }
+  .info-box p { font-size: 14px; color: #444; line-height: 2; }
+
+  /* ── Groups ── */
+  .groups-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px;
+  }
+  .group-card {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    transition: transform .2s;
+  }
+  .group-card:hover { transform: translateY(-4px); }
+  .group-card .group-header {
+    padding: 12px 16px; display: flex; align-items: center; justify-content: space-between;
+  }
+  .group-card .group-title { font-size: 18px; font-weight: 900; color: #fff; }
+  .group-card .group-emoji { font-size: 22px; }
+  .group-card .team {
+    padding: 10px 16px; display: flex; align-items: center; gap: 10px;
+    border-bottom: 1px solid #f0f0f0; font-size: 14px; font-weight: 600; color: #222;
+  }
+  .group-card .team:last-child { border-bottom: none; }
+  .group-card .team .flag { font-size: 24px; }
+  .group-card .team .name { flex: 1; }
+  .pot1-badge {
+    font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 8px;
+    background: #FFD700; color: #333; letter-spacing: 0.5px;
+  }
+  .debut-badge {
+    font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 8px;
+    background: #4CAF50; color: #fff;
+  }
+
+  /* Group colors */
+  .g-A { background: linear-gradient(135deg, #e53935, #c62828); }
+  .g-B { background: linear-gradient(135deg, #1565C0, #0D47A1); }
+  .g-C { background: linear-gradient(135deg, #F9A825, #F57F17); }
+  .g-D { background: linear-gradient(135deg, #1976D2, #0D47A1); }
+  .g-E { background: linear-gradient(135deg, #37474F, #263238); }
+  .g-F { background: linear-gradient(135deg, #E65100, #BF360C); }
+  .g-G { background: linear-gradient(135deg, #6A1B9A, #4A148C); }
+  .g-H { background: linear-gradient(135deg, #C62828, #B71C1C); }
+  .g-I { background: linear-gradient(135deg, #0277BD, #01579B); }
+  .g-J { background: linear-gradient(135deg, #00838F, #006064); }
+  .g-K { background: linear-gradient(135deg, #2E7D32, #1B5E20); }
+  .g-L { background: linear-gradient(135deg, #37474F, #212121); }
+
+  /* ── Schedule ── */
+  .search-box {
+    width: 100%; padding: 12px 16px;
+    background: #fff; border: 3px solid #FFD700;
+    border-radius: 50px; color: #222; font-size: 15px;
+    margin-bottom: 14px; outline: none; text-align: right;
+    font-family: 'Heebo', sans-serif; font-weight: 600;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.12);
+  }
+  .search-box:focus { border-color: #FF8C00; box-shadow: 0 4px 20px rgba(255,140,0,0.3); }
+  .search-box::placeholder { color: #aaa; }
+
+  .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .filter-btn {
+    padding: 7px 14px; border-radius: 50px;
+    border: 2px solid #ddd; background: #fff;
+    color: #555; font-size: 12px; cursor: pointer;
+    transition: all .2s; font-family: 'Heebo', sans-serif; font-weight: 700;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  }
+  .filter-btn:hover { border-color: #FF8C00; color: #FF8C00; }
+  .filter-btn.active { background: #FF8C00; color: #fff; border-color: #FF8C00; box-shadow: 0 3px 12px rgba(255,140,0,0.4); }
+
+  .day-block { margin-bottom: 20px; }
+  .day-label {
+    background: linear-gradient(135deg, #FFD700, #FF8C00);
+    padding: 8px 20px; border-radius: 50px; margin-bottom: 10px;
+    font-size: 14px; font-weight: 900; color: #fff;
+    display: inline-block;
+    box-shadow: 0 3px 10px rgba(255,140,0,0.4);
+  }
+
+  .match {
+    display: flex; align-items: center; gap: 10px;
+    background: #fff; border-radius: 14px;
+    padding: 12px 16px; margin-bottom: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.12);
+    border-right: 5px solid var(--mborder, #ccc);
+    transition: transform .15s, box-shadow .15s;
+  }
+  .match:hover { transform: translateX(-3px); box-shadow: 0 5px 18px rgba(0,0,0,0.18); }
+
+  .match.stage-group   { --mborder: #2196F3; }
+  .match.stage-r32     { --mborder: #9C27B0; }
+  .match.stage-r16     { --mborder: #4CAF50; }
+  .match.stage-qf      { --mborder: #FF9800; }
+  .match.stage-sf      { --mborder: #F44336; }
+  .match.stage-final   { --mborder: #FFD700; }
+
+  .stage-badge {
+    font-size: 10px; font-weight: 800; padding: 4px 8px; border-radius: 8px;
+    min-width: 60px; text-align: center; white-space: nowrap;
+  }
+  .badge-group { background: #E3F2FD; color: #1565C0; }
+  .badge-r32   { background: #F3E5F5; color: #6A1B9A; }
+  .badge-r16   { background: #E8F5E9; color: #2E7D32; }
+  .badge-qf    { background: #FFF3E0; color: #E65100; }
+  .badge-sf    { background: #FFEBEE; color: #C62828; }
+  .badge-final { background: #FFFDE7; color: #F57F17; }
+  .badge-3rd   { background: #E8EAF6; color: #283593; }
+
+  .match .teams { flex: 1; font-size: 15px; font-weight: 800; text-align: center; color: #1a1a2e; }
+  .match .teams .vs { color: #aaa; font-size: 12px; font-weight: 600; margin: 0 6px; }
+  .match .meta { font-size: 11px; color: #777; text-align: left; line-height: 1.6; }
+  .match .time { font-size: 13px; color: #E65100; font-weight: 800; }
+
+  /* ── Knockout ── */
+  .round-section { margin-bottom: 28px; }
+  .round-title {
+    font-size: 20px; font-weight: 900; color: #fff;
+    padding: 10px 20px; border-radius: 50px;
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.25);
+  }
+  .round-title span { font-size: 13px; font-weight: 600; opacity: 0.85; }
+  .rt-r32 { background: linear-gradient(135deg,#7B1FA2,#4A148C); }
+  .rt-r16 { background: linear-gradient(135deg,#2E7D32,#1B5E20); }
+  .rt-qf  { background: linear-gradient(135deg,#E65100,#BF360C); }
+  .rt-sf  { background: linear-gradient(135deg,#C62828,#B71C1C); }
+  .rt-fn  { background: linear-gradient(135deg,#F57F17,#E65100); }
+
+  /* ── Teams ── */
+  .teams-list {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 10px;
+  }
+  .team-card {
+    background: #fff; border-radius: 14px;
+    padding: 12px 14px; display: flex; align-items: center; gap: 10px;
+    font-size: 13px; font-weight: 700; color: #1a1a2e;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    border-top: 4px solid var(--tc, #FFD700);
+    transition: transform .15s;
+  }
+  .team-card:hover { transform: scale(1.03); }
+  .team-card .flag { font-size: 28px; }
+  .team-card .info { flex: 1; }
+  .team-card .country { font-weight: 800; font-size: 14px; }
+  .team-card .group-tag { font-size: 10px; color: #999; font-weight: 700; margin-top: 2px; }
+  .team-card.debut { border-top-color: #4CAF50; }
+
+  .conf-section { margin-bottom: 24px; }
+  .conf-title {
+    font-size: 14px; font-weight: 900; padding: 8px 18px; border-radius: 50px;
+    display: inline-block; margin-bottom: 12px; color: #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  }
+  .conf-UEFA    { background: linear-gradient(135deg,#1565C0,#283593); }
+  .conf-CONMEBOL{ background: linear-gradient(135deg,#2E7D32,#1B5E20); }
+  .conf-CONCACAF{ background: linear-gradient(135deg,#C62828,#B71C1C); }
+  .conf-CAF     { background: linear-gradient(135deg,#E65100,#BF360C); }
+  .conf-AFC     { background: linear-gradient(135deg,#6A1B9A,#4A148C); }
+  .conf-OFC     { background: linear-gradient(135deg,#00838F,#006064); }
+
+  /* ── Bracket ── */
+  .bracket-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 14px; flex-wrap: wrap; gap: 8px;
+  }
+  .bracket-topbar h3 { color: #fff; font-size: 18px; font-weight: 900; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+  .bracket-topbar p { color: rgba(255,255,255,0.8); font-size: 12px; }
+  .refresh-btn {
+    padding: 9px 18px; border-radius: 50px;
+    border: none; background: #FFD700; color: #1a1a2e;
+    font-size: 13px; font-weight: 800; cursor: pointer;
+    box-shadow: 0 3px 12px rgba(255,215,0,0.5);
+    transition: all .2s; font-family: 'Heebo', sans-serif;
+  }
+  .refresh-btn:hover { background: #FF8C00; color: #fff; transform: scale(1.05); }
+  .bracket-wrap { overflow-x: auto; padding-bottom: 16px; }
+
+  .b-col { position: relative; flex-shrink: 0; width: 166px; }
+  .b-col-label {
+    text-align: center; font-size: 10px; font-weight: 900; color: #fff;
+    letter-spacing: 0.5px; text-transform: uppercase; padding: 6px 4px;
+    background: rgba(0,0,0,0.35); border-bottom: 2px solid #FFD700;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.4);
+  }
+  .b-card {
+    background: #fff; border-radius: 8px; overflow: hidden;
+    position: absolute; left: 5px; right: 5px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
+    transition: box-shadow .2s;
+  }
+  .b-card:hover { box-shadow: 0 5px 18px rgba(0,0,0,0.35); }
+  .b-card-hdr {
+    background: linear-gradient(135deg,#FF8C00,#FFD700);
+    padding: 3px 7px; font-size: 9px; color: #fff; font-weight: 800;
+    display: flex; justify-content: space-between;
+  }
+  .b-card-hdr .mid { color: #fff; }
+  .b-team-r {
+    padding: 5px 8px; font-size: 11px; border-bottom: 1px solid #f0f0f0;
+    display: flex; align-items: center; gap: 5px;
+    min-height: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    color: #222; font-weight: 700;
+  }
+  .b-team-r:last-child { border-bottom: none; }
+  .b-team-r.tbd { color: #bbb; font-style: italic; font-size: 10px; font-weight: 400; }
+  .b-team-r.winner { background: #E8F5E9; color: #2E7D32; font-weight: 900; }
+  .b-flag { font-size: 13px; flex-shrink: 0; }
+
+  .bracket-legend { display: flex; gap: 16px; margin-bottom: 10px; flex-wrap: wrap; }
+  .legend-item { display: flex; align-items: center; gap: 5px; font-size: 11px; color: rgba(255,255,255,0.8); font-weight: 700; }
+  .legend-dot { width: 12px; height: 12px; border-radius: 3px; }
+
+  /* ── Football decoration ── */
+  .ball-deco {
+    position: fixed; pointer-events: none; font-size: 40px; opacity: 0.06;
+    animation: float 8s ease-in-out infinite;
+  }
+  .ball-deco:nth-child(1) { top: 15%; right: 3%; animation-delay: 0s; }
+  .ball-deco:nth-child(2) { top: 50%; left: 2%; animation-delay: 3s; }
+  .ball-deco:nth-child(3) { top: 80%; right: 5%; animation-delay: 5s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(180deg); }
+  }
+</style>
+</head>
+<body>
+
+<div class="ball-deco">⚽</div>
+<div class="ball-deco">⚽</div>
+<div class="ball-deco">⚽</div>
+
+<header>
+  <div class="header-inner">
+    <div class="trophy-big">🏆</div>
+    <h1>⚽ גביע העולם FIFA 2026 ⚽</h1>
+    <p>🇺🇸 ארה"ב · 🇨🇦 קנדה · 🇲🇽 מקסיקו &nbsp;|&nbsp; 11 יוני – 19 יולי 2026 &nbsp;|&nbsp; 48 נבחרות · 104 משחקים</p>
+    <div class="balls-row">⚽🌟⚽🌟⚽🌟⚽🌟⚽🌟⚽🌟⚽🌟⚽</div>
+  </div>
+</header>
+
+<div class="flag-parade-wrap">
+  <div class="flag-parade" id="flagParade"></div>
+</div>
+
+<nav>
+  <button class="active" onclick="showTab('overview', this)">🌍 סקירה</button>
+  <button onclick="showTab('groups', this)">🏟 בתים</button>
+  <button onclick="showTab('schedule', this)">📅 לוח משחקים</button>
+  <button onclick="showTab('knockout', this)">⚔️ נוקאאוט</button>
+  <button onclick="showTab('road', this)">🏆 הדרך לגמר</button>
+  <button onclick="showTab('teams', this)">🌐 48 הנבחרות</button>
+</nav>
+
+<div class="container">
+
+  <!-- OVERVIEW -->
+  <div id="overview" class="section active">
+    <div class="stats-row">
+      <div class="stat-card" style="--color:#e53935"><div class="num">48</div><div class="label">🌍 נבחרות</div></div>
+      <div class="stat-card" style="--color:#1565C0"><div class="num">12</div><div class="label">🏟 בתים</div></div>
+      <div class="stat-card" style="--color:#FF8C00"><div class="num">104</div><div class="label">⚽ משחקים</div></div>
+      <div class="stat-card" style="--color:#6A1B9A"><div class="num">16</div><div class="label">🏙 ערי מארח</div></div>
+      <div class="stat-card" style="--color:#2E7D32"><div class="num">39</div><div class="label">📆 ימים</div></div>
+      <div class="stat-card" style="--color:#F9A825"><div class="num">4</div><div class="label">🆕 עלייה ראשונה</div></div>
+    </div>
+    <div class="info-box" style="--accent:#FFD700">
+      <h3>📅 ציר הזמן של הטורניר</h3>
+      <p><strong>🎉 משחק הפתיחה:</strong> 11 יוני — 🇲🇽 מקסיקו נגד 🇿🇦 דרום אפריקה, אצטקה, מקסיקו סיטי</p>
+      <p><strong>⚽ שלב הבתים:</strong> 11–27 יוני (48 נבחרות, 12 בתים של 4)</p>
+      <p><strong>🆕 שלב ה-32:</strong> 28 יוני–4 יולי (חדש לגמרי בהיסטוריה!)</p>
+      <p><strong>⚔️ שמינית הגמר:</strong> 4–7 יולי</p>
+      <p><strong>🔥 רבע גמר:</strong> 9–12 יולי</p>
+      <p><strong>💥 חצי גמר:</strong> 14–15 יולי (דאלאס ואטלנטה)</p>
+      <p><strong>🥉 משחק המקום השלישי:</strong> 18 יולי, מיאמי</p>
+      <p><strong>🏆 גמר:</strong> 19 יולי — אצטדיון מטלייף, ניו ג'רזי</p>
+    </div>
+    <div class="info-box" style="--accent:#2196F3">
+      <h3>🌍 ערי המארחות</h3>
+      <p>
+        <strong>🇺🇸 ארה"ב:</strong> אטלנטה · בוסטון · דאלאס · יוסטון · קנזס סיטי · לוס אנג'לס · מיאמי · ניו יורק/ניו ג'רזי · פילדלפיה · מפרץ סן פרנסיסקו · סיאטל<br>
+        <strong>🇲🇽 מקסיקו:</strong> מקסיקו סיטי · גואדלחרה · מונטריי<br>
+        <strong>🇨🇦 קנדה:</strong> טורונטו · ונקובר
+      </p>
+    </div>
+    <div class="info-box" style="--accent:#4CAF50">
+      <h3>📋 איך מתקדמים?</h3>
+      <p>2 הראשונים מכל אחד מ-12 הבתים (24 נבחרות) + 8 הטובים במקום השלישי = 32 נבחרות עולות לשלב ה-32. בשלב הנוקאאוט: תיקו = הארכה ולאחר מכן פנדלים! 🥅</p>
+    </div>
+  </div>
+
+  <!-- GROUPS -->
+  <div id="groups" class="section">
+    <div class="groups-grid" id="groups-grid"></div>
+  </div>
+
+  <!-- SCHEDULE -->
+  <div id="schedule" class="section">
+    <input class="search-box" type="text" placeholder="🔍 חפש נבחרת או עיר..." oninput="filterSchedule(this.value)" id="scheduleSearch">
+    <div class="filter-bar" id="stageFilter">
+      <button class="filter-btn active" onclick="setStageFilter('all', this)">⚽ כל השלבים</button>
+      <button class="filter-btn" onclick="setStageFilter('group', this)">🏟 בתים</button>
+      <button class="filter-btn" onclick="setStageFilter('r32', this)">32 שלב ה-</button>
+      <button class="filter-btn" onclick="setStageFilter('r16', this)">⚔️ שמינית</button>
+      <button class="filter-btn" onclick="setStageFilter('qf', this)">🔥 רבע גמר</button>
+      <button class="filter-btn" onclick="setStageFilter('sf', this)">💥 חצי גמר</button>
+      <button class="filter-btn" onclick="setStageFilter('final', this)">🏆 גמר</button>
+    </div>
+    <div id="schedule-list"></div>
+  </div>
+
+  <!-- KNOCKOUT -->
+  <div id="knockout" class="section">
+    <div class="info-box" style="--accent:#9C27B0; margin-bottom:20px">
+      <h3>🆕 פורמט חדש: שלב ה-32!</h3>
+      <p>בפעם הראשונה בהיסטוריה של גביע העולם, 48 נבחרות מחייבות סיבוב נוקאאוט נוסף. 32 המוסמכות משחקות 16 משחקים בין 28 יוני ל-4 יולי. 🎉</p>
+    </div>
+    <div id="knockout-list"></div>
+  </div>
+
+  <!-- ROAD TO FINAL -->
+  <div id="road" class="section">
+    <div class="bracket-topbar">
+      <div>
+        <h3>🏆 הדרך לגמר</h3>
+        <p>עץ הטורניר המלא · לוח חי המתעדכן עם תוצאות</p>
+      </div>
+      <button class="refresh-btn" onclick="fetchAndRenderBracket()">↻ רענן תוצאות</button>
+    </div>
+    <div class="bracket-legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#FFD70088"></div>חיבורי שלבים</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#E8F5E9;border:2px solid #2E7D32"></div>🏅 מנצח</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#fff;border:2px solid #ddd"></div>ממתין לתוצאה</div>
+    </div>
+    <div class="bracket-wrap">
+      <div id="bracket-container"></div>
+    </div>
+  </div>
+
+  <!-- TEAMS -->
+  <div id="teams" class="section">
+    <input class="search-box" type="text" placeholder="🔍 חפש מדינה..." oninput="filterTeams(this.value)" id="teamsSearch">
+    <div id="teams-list-container"></div>
+  </div>
+
+</div>
+
+<script>
+const ALL_FLAGS = ['🇲🇽','🇰🇷','🇨🇿','🇿🇦','🇨🇦','🇨🇭','🇧🇦','🇶🇦','🇧🇷','🇲🇦','🏴󠁧󠁢󠁳󠁣󠁴󠁿','🇭🇹','🇺🇸','🇹🇷','🇦🇺','🇵🇾','🇩🇪','🇨🇮','🇪🇨','🇨🇼','🇳🇱','🇯🇵','🇸🇪','🇹🇳','🇧🇪','🇮🇷','🇪🇬','🇳🇿','🇪🇸','🇺🇾','🇸🇦','🇨🇻','🇫🇷','🇸🇳','🇳🇴','🇮🇶','🇦🇷','🇩🇿','🇦🇹','🇯🇴','🇵🇹','🇨🇴','🇨🇩','🇺🇿','🏴󠁧󠁢󠁥󠁮󠁧󠁿','🇭🇷','🇬🇭','🇵🇦'];
+
+// Build scrolling flag parade
+(function() {
+  const parade = document.getElementById('flagParade');
+  const doubled = [...ALL_FLAGS, ...ALL_FLAGS];
+  parade.innerHTML = doubled.map(f => `<span>${f}</span>`).join('');
+})();
+
+const GROUPS = [
+  { name: "A", emoji: "🇲🇽", teams: [
+    { name: "מקסיקו", flag: "🇲🇽", pot: 1 },
+    { name: "קוריאה הדרומית", flag: "🇰🇷" },
+    { name: "צ'כיה", flag: "🇨🇿" },
+    { name: "דרום אפריקה", flag: "🇿🇦" },
+  ]},
+  { name: "B", emoji: "🇨🇦", teams: [
+    { name: "קנדה", flag: "🇨🇦", pot: 1 },
+    { name: "שוויץ", flag: "🇨🇭" },
+    { name: "בוסניה והרצגובינה", flag: "🇧🇦" },
+    { name: "קטאר", flag: "🇶🇦" },
+  ]},
+  { name: "C", emoji: "🇧🇷", teams: [
+    { name: "ברזיל", flag: "🇧🇷", pot: 1 },
+    { name: "מרוקו", flag: "🇲🇦" },
+    { name: "סקוטלנד", flag: "🏴󠁧󠁢󠁳󠁣󠁴󠁿" },
+    { name: "האיטי", flag: "🇭🇹" },
+  ]},
+  { name: "D", emoji: "🇺🇸", teams: [
+    { name: "ארצות הברית", flag: "🇺🇸", pot: 1 },
+    { name: "טורקיה", flag: "🇹🇷" },
+    { name: "אוסטרליה", flag: "🇦🇺" },
+    { name: "פרגוואי", flag: "🇵🇾" },
+  ]},
+  { name: "E", emoji: "🇩🇪", teams: [
+    { name: "גרמניה", flag: "🇩🇪", pot: 1 },
+    { name: "חוף השנהב", flag: "🇨🇮" },
+    { name: "אקוודור", flag: "🇪🇨" },
+    { name: "קוראסאו", flag: "🇨🇼", debut: true },
+  ]},
+  { name: "F", emoji: "🇳🇱", teams: [
+    { name: "הולנד", flag: "🇳🇱", pot: 1 },
+    { name: "יפן", flag: "🇯🇵" },
+    { name: "שוודיה", flag: "🇸🇪" },
+    { name: "תוניסיה", flag: "🇹🇳" },
+  ]},
+  { name: "G", emoji: "🇧🇪", teams: [
+    { name: "בלגיה", flag: "🇧🇪", pot: 1 },
+    { name: "איראן", flag: "🇮🇷" },
+    { name: "מצרים", flag: "🇪🇬" },
+    { name: "ניו זילנד", flag: "🇳🇿" },
+  ]},
+  { name: "H", emoji: "🇪🇸", teams: [
+    { name: "ספרד", flag: "🇪🇸", pot: 1 },
+    { name: "אורוגוואי", flag: "🇺🇾" },
+    { name: "ערב הסעודית", flag: "🇸🇦" },
+    { name: "כף ורדה", flag: "🇨🇻", debut: true },
+  ]},
+  { name: "I", emoji: "🇫🇷", teams: [
+    { name: "צרפת", flag: "🇫🇷", pot: 1 },
+    { name: "סנגל", flag: "🇸🇳" },
+    { name: "נורווגיה", flag: "🇳🇴" },
+    { name: "עיראק", flag: "🇮🇶" },
+  ]},
+  { name: "J", emoji: "🇦🇷", teams: [
+    { name: "ארגנטינה", flag: "🇦🇷", pot: 1 },
+    { name: "אלג'יריה", flag: "🇩🇿" },
+    { name: "אוסטריה", flag: "🇦🇹" },
+    { name: "ירדן", flag: "🇯🇴", debut: true },
+  ]},
+  { name: "K", emoji: "🇵🇹", teams: [
+    { name: "פורטוגל", flag: "🇵🇹", pot: 1 },
+    { name: "קולומביה", flag: "🇨🇴" },
+    { name: "קונגו DR", flag: "🇨🇩" },
+    { name: "אוזבקיסטן", flag: "🇺🇿", debut: true },
+  ]},
+  { name: "L", emoji: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", teams: [
+    { name: "אנגליה", flag: "🏴󠁧󠁢󠁥󠁮󠁧󠁿", pot: 1 },
+    { name: "קרואטיה", flag: "🇭🇷" },
+    { name: "גאנה", flag: "🇬🇭" },
+    { name: "פנמה", flag: "🇵🇦" },
+  ]},
+];
+
+const SCHEDULE = [
+  // ─── שלב הבתים ───
+  { date: "יום ה', 11 יוני", time: "3:00pm ET", stage: "group", badge: "badge-group", label: "בית A", home: "מקסיקו", away: "דרום אפריקה", venue: "אצטדיון אצטקה, מקסיקו סיטי" },
+  { date: "יום ו', 12 יוני", time: "10:00pm ET", stage: "group", badge: "badge-group", label: "בית A", home: "קוריאה הדרומית", away: "צ'כיה", venue: "אצטדיון אקרון, גואדלחרה" },
+  { date: "יום ו', 12 יוני", time: "3:00pm ET", stage: "group", badge: "badge-group", label: "בית B", home: "קנדה", away: "בוסניה והרצגובינה", venue: "BMO Field, טורונטו" },
+  { date: "שבת, 13 יוני", time: "6:00pm ET", stage: "group", badge: "badge-group", label: "בית C", home: "ברזיל", away: "מרוקו", venue: "אצטדיון מטלייף, ניו ג'רזי" },
+  { date: "שבת, 13 יוני", time: "9:00pm ET", stage: "group", badge: "badge-group", label: "בית C", home: "האיטי", away: "סקוטלנד", venue: "אצטדיון ג'ילט, פוקסבורו" },
+  { date: "שבת, 13 יוני", time: "3:00pm ET", stage: "group", badge: "badge-group", label: "בית B", home: "קטאר", away: "שוויץ", venue: "אצטדיון לוי'ס, סנטה קלרה" },
+  { date: "שבת, 13 יוני", time: "9:00pm ET", stage: "group", badge: "badge-group", label: "בית D", home: "ארצות הברית", away: "פרגוואי", venue: "SoFi Stadium, לוס אנג'לס" },
+  { date: "יום א', 14 יוני", time: "1:00pm ET", stage: "group", badge: "badge-group", label: "בית E", home: "גרמניה", away: "קוראסאו", venue: "אצטדיון NRG, יוסטון" },
+  { date: "יום א', 14 יוני", time: "4:00pm ET", stage: "group", badge: "badge-group", label: "בית F", home: "הולנד", away: "יפן", venue: "אצטדיון AT&T, ארלינגטון" },
+  { date: "יום א', 14 יוני", time: "7:00pm ET", stage: "group", badge: "badge-group", label: "בית E", home: "חוף השנהב", away: "אקוודור", venue: "לינקולן פינאנשל, פילדלפיה" },
+  { date: "יום א', 14 יוני", time: "10:00pm ET", stage: "group", badge: "badge-group", label: "בית F", home: "שוודיה", away: "תוניסיה", venue: "אצטדיון אקרון, גואדלחרה" },
+  { date: "יום א', 14 יוני", time: "12:00am ET", stage: "group", badge: "badge-group", label: "בית D", home: "אוסטרליה", away: "טורקיה", venue: "BC Place, ונקובר" },
+  { date: "יום ב', 15 יוני", time: "1:00pm ET", stage: "group", badge: "badge-group", label: "בית H", home: "ספרד", away: "כף ורדה", venue: "אצטדיון מרסדס-בנץ, אטלנטה" },
+  { date: "יום ב', 15 יוני", time: "6:00pm ET", stage: "group", badge: "badge-group", label: "בית G", home: "בלגיה", away: "מצרים", venue: "לומן פילד, סיאטל" },
+  { date: "יום ב', 15 יוני", time: "6:00pm ET", stage: "group", badge: "badge-group", label: "בית H", home: "ערב הסעודית", away: "אורוגוואי", venue: "אצטדיון הארד רוק, מיאמי" },
+  { date: "יום ב', 15 יוני", time: "12:00am ET", stage: "group", badge: "badge-group", label: "בית G", home: "איראן", away: "ניו זילנד", venue: "SoFi Stadium, לוס אנג'לס" },
+  { date: "יום ג', 16 יוני", time: "3:00pm ET", stage: "group", badge: "badge-group", label: "בית I", home: "צרפת", away: "סנגל", venue: "אצטדיון מטלייף, ניו ג'רזי" },
+  { date: "יום ג', 16 יוני", time: "6:00pm ET", stage: "group", badge: "badge-group", label: "בית I", home: "עיראק", away: "נורווגיה", venue: "אצטדיון ג'ילט, פוקסבורו" },
+  { date: "יום ג', 16 יוני", time: "9:00pm ET", stage: "group", badge: "badge-group", label: "בית J", home: "ארגנטינה", away: "אלג'יריה", venue: "אצטדיון אראוהד, קנזס סיטי" },
+  { date: "יום ג', 16 יוני", time: "12:00am ET", stage: "group", badge: "badge-group", label: "בית J", home: "אוסטריה", away: "ירדן", venue: "אצטדיון לוי'ס, סנטה קלרה" },
+  { date: "יום ד', 17 יוני", time: "1:00pm ET", stage: "group", badge: "badge-group", label: "בית K", home: "פורטוגל", away: "קונגו DR", venue: "אצטדיון NRG, יוסטון" },
+  { date: "יום ד', 17 יוני", time: "4:00pm ET", stage: "group", badge: "badge-group", label: "בית L", home: "אנגליה", away: "קרואטיה", venue: "אצטדיון AT&T, ארלינגטון" },
+  { date: "יום ד', 17 יוני", time: "7:00pm ET", stage: "group", badge: "badge-group", label: "בית L", home: "גאנה", away: "פנמה", venue: "BMO Field, טורונטו" },
+  { date: "יום ד', 17 יוני", time: "10:00pm ET", stage: "group", badge: "badge-group", label: "בית K", home: "אוזבקיסטן", away: "קולומביה", venue: "אצטדיון אצטקה, מקסיקו סיטי" },
+  { date: "יום ה', 18 יוני", time: "5:00pm ET", stage: "group", badge: "badge-group", label: "בית A", home: "צ'כיה", away: "דרום אפריקה", venue: "אצטדיון מרסדס-בנץ, אטלנטה" },
+  { date: "יום ה', 18 יוני", time: "3:00pm ET", stage: "group", badge: "badge-group", label: "בית B", home: "שוויץ", away: "בוסניה והרצגובינה", venue: "SoFi Stadium, לוס אנג'לס" },
+  { date: "יום ה', 18 יוני", time: "6:00pm ET", stage: "group", badge: "badge-group", label: "בית B", home: "קנדה", away: "קטאר", venue: "BC Place, ונקובר" },
+  { date: "יום ה', 18 יוני", time: "2:00am ET", stage: "group", badge: "badge-group", label: "בית A", home: "מקסיקו", away: "קוריאה הדרומית", venue: "אצטדיון אקרון, גואדלחרה" },
+  { date: "יום ו', 19 יוני", time: "3:00pm ET", stage: "group", badge: "badge-group", label: "בית D", home: "ארצות הברית", away: "אוסטרליה", venue: "לומן פילד, סיאטל" },
+  { date: "יום ו', 19 יוני", time: "6:00pm ET", stage: "group", badge: "badge-group", label: "בית C", home: "סקוטלנד", away: "מרוקו", venue: "אצטדיון ג'ילט, פוקסבורו" },
+  { date: "יום ו', 19 יוני", time: "1:30am ET", stage: "group", badge: "badge-group", label: "בית C", home: "ברזיל", away: "האיטי", venue: "לינקולן פינאנשל, פילדלפיה" },
+  { date: "יום ו', 19 יוני", time: "9:00pm ET", stage: "group", badge: "badge-group", label: "בית D", home: "טורקיה", away: "פרגוואי", venue: "אצטדיון לוי'ס, סנטה קלרה" },
+  { date: "שבת, 20 יוני", time: "1:00pm ET", stage: "group", badge: "badge-group", label: "בית F", home: "הולנד", away: "שוודיה", venue: "אצטדיון NRG, יוסטון" },
+  { date: "שבת, 20 יוני", time: "4:00pm ET", stage: "group", badge: "badge-group", label: "בית E", home: "גרמניה", away: "חוף השנהב", venue: "BMO Field, טורונטו" },
+  { date: "שבת, 20 יוני", time: "8:00pm ET", stage: "group", badge: "badge-group", label: "בית E", home: "אקוודור", away: "קוראסאו", venue: "אצטדיון אראוהד, קנזס סיטי" },
+  { date: "שבת, 20 יוני", time: "12:00am ET", stage: "group", badge: "badge-group", label: "בית F", home: "תוניסיה", away: "יפן", venue: "אצטדיון אקרון, גואדלחרה" },
+  { date: "יום א', 21 יוני", time: "5:00pm ET", stage: "group", badge: "badge-group", label: "בית H", home: "ספרד", away: "ערב הסעודית", venue: "אצטדיון מרסדס-בנץ, אטלנטה" },
+  { date: "יום א', 21 יוני", time: "3:00pm ET", stage: "group", badge: "badge-group", label: "בית G", home: "בלגיה", away: "איראן", venue: "SoFi Stadium, לוס אנג'לס" },
+  { date: "יום א', 21 יוני", time: "6:00pm ET", stage: "group", badge: "badge-group", label: "בית H", home: "אורוגוואי", away: "כף ורדה", venue: "אצטדיון הארד רוק, מיאמי" },
+  { date: "יום א', 21 יוני", time: "9:00pm ET", stage: "group", badge: "badge-group", label: "בית G", home: "ניו זילנד", away: "מצרים", venue: "BC Place, ונקובר" },
+  { date: "יום ב', 22 יוני", time: "1:00pm ET", stage: "group", badge: "badge-group", label: "בית J", home: "ארגנטינה", away: "אוסטריה", venue: "אצטדיון AT&T, ארלינגטון" },
+  { date: "יום ב', 22 יוני", time: "5:00pm ET", stage: "group", badge: "badge-group", label: "בית I", home: "צרפת", away: "עיראק", venue: "לינקולן פינאנשל, פילדלפיה" },
+  { date: "יום ב', 22 יוני", time: "8:00pm ET", stage: "group", badge: "badge-group", label: "בית I", home: "נורווגיה", away: "סנגל", venue: "BMO Field, טורונטו" },
+  { date: "יום ב', 22 יוני", time: "11:00pm ET", stage: "group", badge: "badge-group", label: "בית J", home: "ירדן", away: "אלג'יריה", venue: "אצטדיון לוי'ס, סנטה קלרה" },
+  { date: "יום ג', 23 יוני", time: "1:00pm ET", stage: "group", badge: "badge-group", label: "בית K", home: "פורטוגל", away: "אוזבקיסטן", venue: "אצטדיון NRG, יוסטון" },
+  { date: "יום ג', 23 יוני", time: "4:00pm ET", stage: "group", badge: "badge-group", label: "בית L", home: "אנגליה", away: "גאנה", venue: "אצטדיון ג'ילט, פוקסבורו" },
+  { date: "יום ג', 23 יוני", time: "7:00pm ET", stage: "group", badge: "badge-group", label: "בית L", home: "פנמה", away: "קרואטיה", venue: "BMO Field, טורונטו" },
+  { date: "יום ג', 23 יוני", time: "10:00pm ET", stage: "group", badge: "badge-group", label: "בית K", home: "קולומביה", away: "קונגו DR", venue: "אצטדיון אקרון, גואדלחרה" },
+  { date: "יום ד', 24 יוני", time: "8:00pm ET", stage: "group", badge: "badge-group", label: "בית B", home: "שוויץ", away: "קנדה", venue: "BC Place, ונקובר" },
+  { date: "יום ד', 24 יוני", time: "8:00pm ET", stage: "group", badge: "badge-group", label: "בית B", home: "בוסניה והרצגובינה", away: "קטאר", venue: "לומן פילד, סיאטל" },
+  { date: "יום ד', 24 יוני", time: "11:00pm ET", stage: "group", badge: "badge-group", label: "בית C", home: "מרוקו", away: "האיטי", venue: "אצטדיון מרסדס-בנץ, אטלנטה" },
+  { date: "יום ד', 24 יוני", time: "11:00pm ET", stage: "group", badge: "badge-group", label: "בית C", home: "סקוטלנד", away: "ברזיל", venue: "אצטדיון הארד רוק, מיאמי" },
+  { date: "יום ה', 25 יוני", time: "2:00am ET", stage: "group", badge: "badge-group", label: "בית A", home: "דרום אפריקה", away: "קוריאה הדרומית", venue: "אצטדיון BBVA, מונטריי" },
+  { date: "יום ה', 25 יוני", time: "2:00am ET", stage: "group", badge: "badge-group", label: "בית A", home: "צ'כיה", away: "מקסיקו", venue: "אצטדיון אצטקה, מקסיקו סיטי" },
+  { date: "יום ה', 25 יוני", time: "9:00pm ET", stage: "group", badge: "badge-group", label: "בית E", home: "קוראסאו", away: "חוף השנהב", venue: "לינקולן פינאנשל, פילדלפיה" },
+  { date: "יום ה', 25 יוני", time: "9:00pm ET", stage: "group", badge: "badge-group", label: "בית E", home: "אקוודור", away: "גרמניה", venue: "אצטדיון מטלייף, ניו ג'רזי" },
+  { date: "יום ו', 26 יוני", time: "12:00am ET", stage: "group", badge: "badge-group", label: "בית F", home: "תוניסיה", away: "הולנד", venue: "אצטדיון אראוהד, קנזס סיטי" },
+  { date: "יום ו', 26 יוני", time: "12:00am ET", stage: "group", badge: "badge-group", label: "בית F", home: "יפן", away: "שוודיה", venue: "אצטדיון AT&T, ארלינגטון" },
+  { date: "יום ו', 26 יוני", time: "3:00am ET", stage: "group", badge: "badge-group", label: "בית D", home: "טורקיה", away: "ארצות הברית", venue: "SoFi Stadium, לוס אנג'לס" },
+  { date: "יום ו', 26 יוני", time: "3:00am ET", stage: "group", badge: "badge-group", label: "בית D", home: "פרגוואי", away: "אוסטרליה", venue: "אצטדיון לוי'ס, סנטה קלרה" },
+  { date: "יום ו', 26 יוני", time: "8:00pm ET", stage: "group", badge: "badge-group", label: "בית I", home: "נורווגיה", away: "צרפת", venue: "אצטדיון ג'ילט, פוקסבורו" },
+  { date: "יום ו', 26 יוני", time: "8:00pm ET", stage: "group", badge: "badge-group", label: "בית I", home: "סנגל", away: "עיראק", venue: "BMO Field, טורונטו" },
+  { date: "שבת, 27 יוני", time: "1:00am ET", stage: "group", badge: "badge-group", label: "בית H", home: "כף ורדה", away: "ערב הסעודית", venue: "אצטדיון NRG, יוסטון" },
+  { date: "שבת, 27 יוני", time: "1:00am ET", stage: "group", badge: "badge-group", label: "בית H", home: "אורוגוואי", away: "ספרד", venue: "אצטדיון אקרון, גואדלחרה" },
+  { date: "שבת, 27 יוני", time: "4:00am ET", stage: "group", badge: "badge-group", label: "בית G", home: "ניו זילנד", away: "בלגיה", venue: "BC Place, ונקובר" },
+  { date: "שבת, 27 יוני", time: "4:00am ET", stage: "group", badge: "badge-group", label: "בית G", home: "מצרים", away: "איראן", venue: "לומן פילד, סיאטל" },
+  { date: "שבת, 27 יוני", time: "10:00pm ET", stage: "group", badge: "badge-group", label: "בית L", home: "פנמה", away: "אנגליה", venue: "אצטדיון מטלייף, ניו ג'רזי" },
+  { date: "שבת, 27 יוני", time: "10:00pm ET", stage: "group", badge: "badge-group", label: "בית L", home: "קרואטיה", away: "גאנה", venue: "לינקולן פינאנשל, פילדלפיה" },
+  { date: "יום א', 28 יוני", time: "12:30am ET", stage: "group", badge: "badge-group", label: "בית K", home: "קולומביה", away: "פורטוגל", venue: "אצטדיון הארד רוק, מיאמי" },
+  { date: "יום א', 28 יוני", time: "12:30am ET", stage: "group", badge: "badge-group", label: "בית K", home: "קונגו DR", away: "אוזבקיסטן", venue: "אצטדיון מרסדס-בנץ, אטלנטה" },
+  { date: "יום א', 28 יוני", time: "3:00am ET", stage: "group", badge: "badge-group", label: "בית J", home: "אלג'יריה", away: "אוסטריה", venue: "אצטדיון אראוהד, קנזס סיטי" },
+  { date: "יום א', 28 יוני", time: "3:00am ET", stage: "group", badge: "badge-group", label: "בית J", home: "ירדן", away: "ארגנטינה", venue: "אצטדיון AT&T, ארלינגטון" },
+
+  // ─── שלב ה-32 ───
+  { date: "יום א', 28 יוני", time: "8:00pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ73", home: "סגן-אלוף בית A", away: "סגן-אלוף בית B", venue: "SoFi Stadium, לוס אנג'לס" },
+  { date: "יום ב', 29 יוני", time: "6:00pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ76", home: "אלוף בית C", away: "סגן-אלוף בית F", venue: "אצטדיון NRG, יוסטון" },
+  { date: "יום ב', 29 יוני", time: "9:30pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ74", home: "אלוף בית E", away: "מקום 3 (A/B/C/D/F)", venue: "אצטדיון ג'ילט, פוקסבורו" },
+  { date: "יום ג', 1 יולי", time: "2:00am ET", stage: "r32", badge: "badge-r32", label: "32 · מ75", home: "אלוף בית F", away: "סגן-אלוף בית C", venue: "אצטדיון אקרון, גואדלחרה" },
+  { date: "יום ג', 1 יולי", time: "6:00pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ78", home: "סגן-אלוף בית E", away: "סגן-אלוף בית I", venue: "אצטדיון AT&T, ארלינגטון" },
+  { date: "יום ג', 1 יולי", time: "10:00pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ77", home: "אלוף בית I", away: "מקום 3 (C/D/F/G/H)", venue: "אצטדיון מטלייף, ניו ג'רזי" },
+  { date: "יום ד', 1 יולי", time: "2:00am ET", stage: "r32", badge: "badge-r32", label: "32 · מ79", home: "אלוף בית A", away: "מקום 3 (C/E/F/H/I)", venue: "אצטדיון אצטקה, מקסיקו סיטי" },
+  { date: "יום ד', 2 יולי", time: "5:00pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ80", home: "אלוף בית L", away: "מקום 3 (E/H/I/J/K)", venue: "אצטדיון מרסדס-בנץ, אטלנטה" },
+  { date: "יום ד', 2 יולי", time: "9:00pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ82", home: "אלוף בית G", away: "מקום 3 (A/E/H/I/J)", venue: "לומן פילד, סיאטל" },
+  { date: "יום ה', 2 יולי", time: "1:00am ET", stage: "r32", badge: "badge-r32", label: "32 · מ81", home: "אלוף בית D", away: "מקום 3 (B/E/F/I/J)", venue: "אצטדיון לוי'ס, סנטה קלרה" },
+  { date: "יום ה', 3 יולי", time: "8:00pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ84", home: "אלוף בית H", away: "סגן-אלוף בית J", venue: "SoFi Stadium, לוס אנג'לס" },
+  { date: "יום ו', 3 יולי", time: "12:00am ET", stage: "r32", badge: "badge-r32", label: "32 · מ83", home: "סגן-אלוף בית K", away: "סגן-אלוף בית L", venue: "BMO Field, טורונטו" },
+  { date: "יום ו', 3 יולי", time: "4:00am ET", stage: "r32", badge: "badge-r32", label: "32 · מ85", home: "אלוף בית B", away: "מקום 3 (E/F/G/I/J)", venue: "BC Place, ונקובר" },
+  { date: "יום ו', 4 יולי", time: "7:00pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ88", home: "סגן-אלוף בית D", away: "סגן-אלוף בית G", venue: "אצטדיון AT&T, ארלינגטון" },
+  { date: "יום ו', 4 יולי", time: "11:00pm ET", stage: "r32", badge: "badge-r32", label: "32 · מ86", home: "אלוף בית J", away: "סגן-אלוף בית H", venue: "אצטדיון הארד רוק, מיאמי" },
+  { date: "שבת, 4 יולי", time: "2:30am ET", stage: "r32", badge: "badge-r32", label: "32 · מ87", home: "אלוף בית K", away: "מקום 3 (D/E/I/J/L)", venue: "אצטדיון אראוהד, קנזס סיטי" },
+
+  // ─── שמינית הגמר ───
+  { date: "שבת, 4 יולי", time: "6:00pm ET", stage: "r16", badge: "badge-r16", label: "שמינית · מ90", home: "מנצח מ73", away: "מנצח מ75", venue: "אצטדיון NRG, יוסטון" },
+  { date: "שבת, 4 יולי", time: "10:00pm ET", stage: "r16", badge: "badge-r16", label: "שמינית · מ89", home: "מנצח מ74", away: "מנצח מ77", venue: "לינקולן פינאנשל, פילדלפיה" },
+  { date: "יום א', 5 יולי", time: "9:00pm ET", stage: "r16", badge: "badge-r16", label: "שמינית · מ91", home: "מנצח מ76", away: "מנצח מ78", venue: "אצטדיון מטלייף, ניו ג'רזי" },
+  { date: "יום ב', 6 יולי", time: "1:00am ET", stage: "r16", badge: "badge-r16", label: "שמינית · מ92", home: "מנצח מ79", away: "מנצח מ80", venue: "אצטדיון אצטקה, מקסיקו סיטי" },
+  { date: "יום ב', 7 יולי", time: "8:00pm ET", stage: "r16", badge: "badge-r16", label: "שמינית · מ93", home: "מנצח מ83", away: "מנצח מ84", venue: "אצטדיון AT&T, ארלינגטון" },
+  { date: "יום ג', 7 יולי", time: "1:00am ET", stage: "r16", badge: "badge-r16", label: "שמינית · מ94", home: "מנצח מ81", away: "מנצח מ82", venue: "לומן פילד, סיאטל" },
+  { date: "יום ג', 7 יולי", time: "5:00pm ET", stage: "r16", badge: "badge-r16", label: "שמינית · מ95", home: "מנצח מ86", away: "מנצח מ88", venue: "אצטדיון מרסדס-בנץ, אטלנטה" },
+  { date: "יום ג', 7 יולי", time: "9:00pm ET", stage: "r16", badge: "badge-r16", label: "שמינית · מ96", home: "מנצח מ85", away: "מנצח מ87", venue: "BC Place, ונקובר" },
+
+  // ─── רבע גמר ───
+  { date: "יום ה', 9 יולי", time: "9:00pm ET", stage: "qf", badge: "badge-qf", label: "רבע · מ97", home: "מנצח מ89", away: "מנצח מ90", venue: "אצטדיון ג'ילט, פוקסבורו" },
+  { date: "יום ו', 10 יולי", time: "8:00pm ET", stage: "qf", badge: "badge-qf", label: "רבע · מ98", home: "מנצח מ93", away: "מנצח מ94", venue: "SoFi Stadium, לוס אנג'לס" },
+  { date: "שבת, 11 יולי", time: "10:00pm ET", stage: "qf", badge: "badge-qf", label: "רבע · מ99", home: "מנצח מ91", away: "מנצח מ92", venue: "אצטדיון הארד רוק, מיאמי" },
+  { date: "יום א', 12 יולי", time: "2:00am ET", stage: "qf", badge: "badge-qf", label: "רבע · מ100", home: "מנצח מ95", away: "מנצח מ96", venue: "אצטדיון אראוהד, קנזס סיטי" },
+
+  // ─── חצי גמר ───
+  { date: "יום ג', 14 יולי", time: "8:00pm ET", stage: "sf", badge: "badge-sf", label: "חצי · מ101", home: "מנצח מ97", away: "מנצח מ98", venue: "אצטדיון AT&T, דאלאס" },
+  { date: "יום ד', 15 יולי", time: "8:00pm ET", stage: "sf", badge: "badge-sf", label: "חצי · מ102", home: "מנצח מ99", away: "מנצח מ100", venue: "אצטדיון מרסדס-בנץ, אטלנטה" },
+
+  // ─── מקום שלישי וגמר ───
+  { date: "שבת, 18 יולי", time: "10:00pm ET", stage: "final", badge: "badge-3rd", label: "🥉 מקום 3", home: "מפסיד מ101", away: "מפסיד מ102", venue: "אצטדיון הארד רוק, מיאמי" },
+  { date: "יום א', 19 יולי", time: "8:00pm ET", stage: "final", badge: "badge-final", label: "🏆 גמר", home: "מנצח מ101", away: "מנצח מ102", venue: "אצטדיון מטלייף, ניו ג'רזי" },
+];
+
+// Convert ET (EDT, UTC-4) to Israel (IDT, UTC+3) = +7 hours
+function toIL(timeStr) {
+  const match = timeStr.match(/(\d+):(\d+)(am|pm)/i);
+  if (!match) return timeStr;
+  let h = parseInt(match[1]);
+  const min = match[2];
+  const period = match[3].toLowerCase();
+  if (period === 'pm' && h !== 12) h += 12;
+  if (period === 'am' && h === 12) h = 0;
+  h = (h + 7) % 24;
+  const newPeriod = h >= 12 ? 'pm' : 'am';
+  const displayH = h > 12 ? h - 12 : (h === 0 ? 12 : h);
+  return `${displayH}:${min}${newPeriod}`;
+}
+
+let currentStageFilter = 'all';
+let currentSearchQuery = '';
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+
+function renderGroups() {
+  const grid = document.getElementById('groups-grid');
+  grid.innerHTML = GROUPS.map(g => `
+    <div class="group-card">
+      <div class="group-header g-${g.name}">
+        <span class="group-title">⚽ בית ${g.name}</span>
+        <span class="group-emoji">${g.emoji}</span>
+      </div>
+      ${g.teams.map(t => `
+        <div class="team">
+          <span class="flag">${t.flag}</span>
+          <span class="name">${t.name}${t.debut ? ' <span class="debut-badge">🆕 ראשונה</span>' : ''}</span>
+          ${t.pot === 1 ? '<span class="pot1-badge">⭐ סל 1</span>' : ''}
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function renderSchedule() {
+  const container = document.getElementById('schedule-list');
+  const q = currentSearchQuery.toLowerCase();
+
+  const filtered = SCHEDULE.filter(m => {
+    const stageOk = currentStageFilter === 'all' || m.stage === currentStageFilter;
+    const searchOk = !q || m.home.includes(q) || m.away.includes(q) || m.venue.toLowerCase().includes(q) || m.label.includes(q);
+    return stageOk && searchOk;
+  });
+
+  const byDate = {};
+  filtered.forEach(m => {
+    if (!byDate[m.date]) byDate[m.date] = [];
+    byDate[m.date].push(m);
+  });
+
+  container.innerHTML = Object.entries(byDate).map(([date, matches]) => `
+    <div class="day-block">
+      <div class="day-label">📅 ${date}</div>
+      ${matches.map(m => `
+        <div class="match stage-${m.stage}">
+          <span class="stage-badge ${m.badge}">${m.label}</span>
+          <div class="teams">
+            ${m.home}<span class="vs">⚽</span>${m.away}
+          </div>
+          <div class="meta">
+            <div class="time">🕐 ${toIL(m.time)} שע׳ ישראל</div>
+            <div>📍 ${m.venue}</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `).join('') || '<p style="color:#fff;padding:20px;text-align:center;font-size:18px">😕 לא נמצאו משחקים</p>';
+}
+
+function filterSchedule(q) {
+  currentSearchQuery = q;
+  renderSchedule();
+}
+
+function setStageFilter(stage, btn) {
+  currentStageFilter = stage;
+  document.querySelectorAll('#stageFilter .filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSchedule();
+}
+
+function renderKnockout() {
+  const rounds = [
+    { key: 'r32', title: '⚔️ שלב ה-32', subtitle: '28 יוני – 4 יולי', cls: 'rt-r32' },
+    { key: 'r16', title: '🥊 שמינית הגמר', subtitle: '4–7 יולי', cls: 'rt-r16' },
+    { key: 'qf',  title: '🔥 רבע גמר', subtitle: '9–12 יולי', cls: 'rt-qf' },
+    { key: 'sf',  title: '💥 חצי גמר', subtitle: '14–15 יולי', cls: 'rt-sf' },
+    { key: 'final', title: '🏆 גמר ומקום שלישי', subtitle: '18–19 יולי', cls: 'rt-fn' },
+  ];
+  const container = document.getElementById('knockout-list');
+  container.innerHTML = rounds.map(r => {
+    const matches = SCHEDULE.filter(m => m.stage === r.key);
+    return `
+      <div class="round-section">
+        <div class="round-title ${r.cls}">${r.title} <span>${r.subtitle}</span></div>
+        ${matches.map(m => `
+          <div class="match stage-${m.stage}">
+            <span class="stage-badge ${m.badge}">${m.label}</span>
+            <div class="teams">
+              ${m.home}<span class="vs">⚽</span>${m.away}
+            </div>
+            <div class="meta">
+              <div class="time">🕐 ${toIL(m.time)} שע׳ ישראל · ${m.date}</div>
+              <div>📍 ${m.venue}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    `;
+  }).join('');
+}
+
+function renderTeams() {
+  const container = document.getElementById('teams-list-container');
+  const allTeams = GROUPS.flatMap(g => g.teams.map(t => ({ ...t, group: g.name })));
+  const q = (document.getElementById('teamsSearch')?.value || '');
+  const filtered = allTeams.filter(t => t.name.includes(q));
+
+  const confs = {
+    'UEFA – אירופה 🌍': ['ספרד','צרפת','אנגליה','גרמניה','הולנד','פורטוגל','בלגיה','קרואטיה','שוויץ','צ\'כיה','שוודיה','נורווגיה','אוסטריה','סקוטלנד','טורקיה','בוסניה והרצגובינה','אוזבקיסטן','קוראסאו'],
+    'CONMEBOL – דרום אמריקה 🌎': ['ברזיל','ארגנטינה','קולומביה','אקוודור','פרגוואי','אורוגוואי'],
+    'CONCACAF – צפון ומרכז אמריקה 🌎': ['מקסיקו','ארצות הברית','קנדה','האיטי','פנמה'],
+    'CAF – אפריקה 🌍': ['מרוקו','סנגל','חוף השנהב','תוניסיה','מצרים','קונגו DR','דרום אפריקה','אלג\'יריה','גאנה','כף ורדה'],
+    'AFC – אסיה 🌏': ['קוריאה הדרומית','יפן','איראן','ערב הסעודית','אוסטרליה','עיראק','ירדן','קטאר'],
+    'OFC – אוקיאניה 🌏': ['ניו זילנד'],
+  };
+  const confClass = {
+    'UEFA – אירופה 🌍': 'conf-UEFA',
+    'CONMEBOL – דרום אמריקה 🌎': 'conf-CONMEBOL',
+    'CONCACAF – צפון ומרכז אמריקה 🌎': 'conf-CONCACAF',
+    'CAF – אפריקה 🌍': 'conf-CAF',
+    'AFC – אסיה 🌏': 'conf-AFC',
+    'OFC – אוקיאניה 🌏': 'conf-OFC',
+  };
+
+  const teamConf = {};
+  Object.entries(confs).forEach(([conf, teams]) => teams.forEach(t => teamConf[t] = conf));
+
+  const grouped = {};
+  filtered.forEach(t => {
+    const conf = teamConf[t.name] || 'אחר';
+    if (!grouped[conf]) grouped[conf] = [];
+    grouped[conf].push(t);
+  });
+
+  container.innerHTML = Object.entries(grouped).map(([conf, teams]) => `
+    <div class="conf-section">
+      <div class="conf-title ${confClass[conf] || ''}">${conf} (${teams.length})</div>
+      <div class="teams-list">
+        ${teams.map(t => `
+          <div class="team-card${t.debut ? ' debut' : ''}">
+            <span class="flag">${t.flag}</span>
+            <div class="info">
+              <div class="country">${t.name} ${t.debut ? '<span class="debut-badge">🆕</span>' : ''}</div>
+              <div class="group-tag">⚽ בית ${t.group}</div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+  `).join('') || '<p style="color:#fff;padding:20px;text-align:center">😕 לא נמצאו נבחרות</p>';
+}
+
+function filterTeams(q) { renderTeams(); }
+
+// ── Bracket ──────────────────────────────────────────────────────────────
+const liveResults = {};
+
+async function fetchAndRenderBracket() {
+  const btn = document.querySelector('.refresh-btn');
+  if (btn) btn.textContent = '⏳ טוען...';
+  try {
+    const res = await fetch('https://site.api.espn.com/apis/site/v2/sports/soccer/fifa.world/scoreboard', { cache: 'no-store' });
+    const data = await res.json();
+    const events = data.events || [];
+    events.forEach(ev => {
+      const comps = ev.competitions?.[0];
+      if (!comps) return;
+      const [c1, c2] = comps.competitors || [];
+      if (!c1 || !c2) return;
+      const home = c1.homeAway === 'home' ? c1 : c2;
+      const away = c1.homeAway === 'away' ? c1 : c2;
+      const key = ev.shortName || ev.name;
+      liveResults[key] = {
+        home: { name: home.team?.shortDisplayName, flag: home.team?.flag, winner: home.winner },
+        away: { name: away.team?.shortDisplayName, flag: away.team?.flag, winner: away.winner },
+        status: comps.status?.type?.completed ? 'done' : 'live'
+      };
+    });
+  } catch(e) { /* API unavailable – show TBD */ }
+  renderBracket();
+  if (btn) btn.textContent = '↻ רענן תוצאות';
+}
+
+function renderBracket() {
+  const HEADER = 22;
+  const TOTAL  = 800;
+  const COL_W  = 166;
+  const SVG_W  = 26;
+
+  const rounds = [
+    { label:'שלב ה-32', key:'r32', h:50, matches:[
+      { id:'M74', home:"אלוף E",      away:"מקום 3 (A/B/C/D/F)", date:'29/6' },
+      { id:'M77', home:"אלוף I",      away:"מקום 3 (C/D/F/G/H)", date:'1/7'  },
+      { id:'M73', home:"סגן-אלוף A", away:"סגן-אלוף B",          date:'28/6' },
+      { id:'M75', home:"אלוף F",      away:"סגן-אלוף C",          date:'1/7'  },
+      { id:'M83', home:"סגן-אלוף K", away:"סגן-אלוף L",          date:'3/7'  },
+      { id:'M84', home:"אלוף H",      away:"סגן-אלוף J",          date:'3/7'  },
+      { id:'M81', home:"אלוף D",      away:"מקום 3 (B/E/F/I/J)", date:'2/7'  },
+      { id:'M82', home:"אלוף G",      away:"מקום 3 (A/E/H/I/J)", date:'2/7'  },
+      { id:'M76', home:"אלוף C",      away:"סגן-אלוף F",          date:'29/6' },
+      { id:'M78', home:"סגן-אלוף E", away:"סגן-אלוף I",          date:'1/7'  },
+      { id:'M79', home:"אלוף A",      away:"מקום 3 (C/E/F/H/I)", date:'1/7'  },
+      { id:'M80', home:"אלוף L",      away:"מקום 3 (E/H/I/J/K)", date:'2/7'  },
+      { id:'M86', home:"אלוף J",      away:"סגן-אלוף H",          date:'4/7'  },
+      { id:'M88', home:"סגן-אלוף D", away:"סגן-אלוף G",          date:'4/7'  },
+      { id:'M85', home:"אלוף B",      away:"מקום 3 (E/F/G/I/J)", date:'3/7'  },
+      { id:'M87', home:"אלוף K",      away:"מקום 3 (D/E/I/J/L)", date:'4/7'  },
+    ]},
+    { label:'שמינית גמר', key:'r16', h:100, matches:[
+      { id:'M89', home:"מנצח M74", away:"מנצח M77", date:'4/7'  },
+      { id:'M90', home:"מנצח M73", away:"מנצח M75", date:'4/7'  },
+      { id:'M93', home:"מנצח M83", away:"מנצח M84", date:'7/7'  },
+      { id:'M94', home:"מנצח M81", away:"מנצח M82", date:'7/7'  },
+      { id:'M91', home:"מנצח M76", away:"מנצח M78", date:'5/7'  },
+      { id:'M92', home:"מנצח M79", away:"מנצח M80", date:'6/7'  },
+      { id:'M95', home:"מנצח M86", away:"מנצח M88", date:'7/7'  },
+      { id:'M96', home:"מנצח M85", away:"מנצח M87", date:'7/7'  },
+    ]},
+    { label:'רבע גמר', key:'qf', h:200, matches:[
+      { id:'M97',  home:"מנצח M89", away:"מנצח M90",  date:'9/7'  },
+      { id:'M98',  home:"מנצח M93", away:"מנצח M94",  date:'10/7' },
+      { id:'M99',  home:"מנצח M91", away:"מנצח M92",  date:'11/7' },
+      { id:'M100', home:"מנצח M95", away:"מנצח M96",  date:'12/7' },
+    ]},
+    { label:'חצי גמר', key:'sf', h:400, matches:[
+      { id:'M101', home:"מנצח M97", away:"מנצח M98",  date:'14/7' },
+      { id:'M102', home:"מנצח M99", away:"מנצח M100", date:'15/7' },
+    ]},
+    { label:'🏆 גמר', key:'fn', h:800, matches:[
+      { id:'M104', home:"מנצח M101", away:"מנצח M102", date:'19/7' },
+    ]},
+  ];
+
+  function teamRow(text, flag, isWinner) {
+    const cls = isWinner ? 'winner' : (text.startsWith('מנצח') || text.startsWith('אלוף') || text.startsWith('סגן') || text.startsWith('מקום') ? 'tbd' : '');
+    return `<div class="b-team-r ${cls}">${flag ? `<span class="b-flag">${flag}</span>` : ''}<span style="overflow:hidden;text-overflow:ellipsis;">${text}</span></div>`;
+  }
+
+  function cardHTML(m, slotH) {
+    const cardH = Math.min(slotH - 10, 62);
+    const top = Math.floor((slotH - cardH) / 2);
+    const live = liveResults[m.id] || {};
+    const h = live.home || {};
+    const a = live.away || {};
+    const homeText = h.name || m.home;
+    const awayText = a.name || m.away;
+    return `<div class="b-card" style="top:${top}px;height:${cardH}px;">
+      <div class="b-card-hdr"><span class="mid">${m.id}</span><span>${m.date}</span></div>
+      ${teamRow(homeText, h.flag||'', !!h.winner)}
+      ${teamRow(awayText, a.flag||'', !!a.winner)}
+    </div>`;
+  }
+
+  function colHTML(round) {
+    const totalH = TOTAL + HEADER;
+    let html = `<div class="b-col" style="height:${totalH}px;">`;
+    html += `<div class="b-col-label">${round.label}</div>`;
+    round.matches.forEach((m, i) => {
+      const y = HEADER + i * round.h;
+      html += `<div style="position:absolute;top:${y}px;left:0;right:0;height:${round.h}px;">`;
+      html += cardHTML(m, round.h);
+      html += `</div>`;
+    });
+    html += `</div>`;
+    return html;
+  }
+
+  function svgConnector(fromH, toH) {
+    const totalH = TOTAL + HEADER;
+    const pairs = TOTAL / toH;
+    const MX = Math.floor(SVG_W / 2);
+    let lines = '';
+    for (let j = 0; j < pairs; j++) {
+      const i1 = j * 2, i2 = j * 2 + 1;
+      const y1 = HEADER + i1 * fromH + fromH / 2;
+      const y2 = HEADER + i2 * fromH + fromH / 2;
+      const yt = HEADER + j  * toH   + toH   / 2;
+      lines += `<line x1="0" y1="${y1}" x2="${MX}" y2="${y1}" stroke="#FFD70088" stroke-width="2"/>`;
+      lines += `<line x1="0" y1="${y2}" x2="${MX}" y2="${y2}" stroke="#FFD70088" stroke-width="2"/>`;
+      lines += `<line x1="${MX}" y1="${y1}" x2="${MX}" y2="${y2}" stroke="#FFD70088" stroke-width="2"/>`;
+      lines += `<line x1="${MX}" y1="${yt}" x2="${SVG_W}" y2="${yt}" stroke="#FFD70088" stroke-width="2"/>`;
+    }
+    return `<svg width="${SVG_W}" height="${totalH}" style="flex-shrink:0;display:block;overflow:visible;">${lines}</svg>`;
+  }
+
+  let html = `<div style="display:flex;align-items:flex-start;min-width:max-content;direction:ltr;padding:4px 4px 20px;">`;
+  rounds.forEach((r, i) => {
+    html += colHTML(r);
+    if (i < rounds.length - 1) html += svgConnector(r.h, rounds[i+1].h);
+  });
+  html += `</div>`;
+  document.getElementById('bracket-container').innerHTML = html;
+}
+
+renderGroups();
+renderSchedule();
+renderKnockout();
+renderTeams();
+renderBracket();
+fetchAndRenderBracket();
+</script>
+</body>
+</html>
