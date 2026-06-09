@@ -464,6 +464,248 @@
     0%, 100% { transform: translateY(0) rotate(0deg); }
     50% { transform: translateY(-30px) rotate(200deg); }
   }
+
+  /* ── GAME ── */
+  #game { display: none; }
+  #game.active { display: block; }
+
+  .game-screen { display: none; }
+  .game-screen.visible { display: block; }
+
+  /* Lobby */
+  .game-lobby {
+    max-width: 520px; margin: 48px auto; text-align: center;
+  }
+  .game-lobby .game-title {
+    font-size: 42px; font-weight: 900; margin-bottom: 8px;
+    background: linear-gradient(135deg, #FFD700, #FF6B6B, #A78BFA);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .game-lobby p { color: rgba(200,210,255,0.7); font-size: 15px; margin-bottom: 32px; line-height: 1.6; }
+  .player-inputs { display: flex; gap: 14px; margin-bottom: 28px; flex-wrap: wrap; }
+  .player-input-wrap {
+    flex: 1; min-width: 180px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px; padding: 14px 18px; text-align: right;
+  }
+  .player-input-wrap label { display: block; font-size: 11px; font-weight: 800; color: #FFD700; margin-bottom: 8px; letter-spacing: 1px; text-transform: uppercase; }
+  .player-input-wrap input {
+    width: 100%; background: transparent; border: none; outline: none;
+    color: #fff; font-size: 17px; font-weight: 700; font-family: 'Heebo', sans-serif;
+    border-bottom: 2px solid rgba(255,215,0,0.3); padding-bottom: 4px;
+    transition: border-color .2s;
+  }
+  .player-input-wrap input:focus { border-bottom-color: #FFD700; }
+  .player-input-wrap input::placeholder { color: rgba(200,210,255,0.3); font-weight: 400; }
+  .p1-wrap { --pc: #FFD700; }
+  .p2-wrap { --pc: #A78BFA; }
+  .p1-wrap label { color: #FFD700; }
+  .p2-wrap label { color: #A78BFA; }
+  .p1-wrap { border-color: rgba(255,215,0,0.25); }
+  .p2-wrap { border-color: rgba(167,139,250,0.25); }
+  .game-start-btn {
+    padding: 16px 52px; border-radius: 50px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #FFD700, #FF9500);
+    color: #0a0a1a; font-size: 18px; font-weight: 900; font-family: 'Heebo', sans-serif;
+    box-shadow: 0 8px 32px rgba(255,180,0,0.45);
+    transition: all .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .game-start-btn:hover { transform: scale(1.07) translateY(-3px); box-shadow: 0 14px 40px rgba(255,180,0,0.65); }
+  .game-rules {
+    margin-top: 28px; background: rgba(255,255,255,0.04); border-radius: 16px;
+    border: 1px solid rgba(255,255,255,0.08); padding: 18px 22px; text-align: right;
+  }
+  .game-rules h4 { color: #FFD700; font-size: 13px; font-weight: 800; margin-bottom: 10px; }
+  .game-rules li { color: rgba(200,210,255,0.65); font-size: 13px; line-height: 1.9; list-style: none; }
+  .game-rules li::before { content: '⚡ '; }
+
+  /* Turn banner */
+  .turn-banner {
+    text-align: center; padding: 18px 24px; border-radius: 20px; margin-bottom: 24px;
+    background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+    backdrop-filter: blur(20px);
+  }
+  .turn-banner .turn-label { font-size: 13px; font-weight: 700; color: rgba(200,210,255,0.5); letter-spacing: 2px; text-transform: uppercase; }
+  .turn-banner .turn-name { font-size: 26px; font-weight: 900; color: #fff; margin-top: 4px; }
+  .turn-banner.p1 { border-color: rgba(255,215,0,0.3); }
+  .turn-banner.p1 .turn-name { color: #FFD700; }
+  .turn-banner.p2 { border-color: rgba(167,139,250,0.3); }
+  .turn-banner.p2 .turn-name { color: #A78BFA; }
+
+  /* Timer */
+  .game-timer-wrap { text-align: center; margin-bottom: 20px; }
+  .game-timer {
+    font-size: 52px; font-weight: 900; font-variant-numeric: tabular-nums;
+    background: linear-gradient(135deg, #00E5FF, #A78BFA);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    filter: drop-shadow(0 0 20px rgba(0,229,255,0.4));
+    letter-spacing: 2px;
+  }
+  .game-timer-label { font-size: 11px; color: rgba(200,210,255,0.4); letter-spacing: 2px; text-transform: uppercase; margin-top: 2px; }
+
+  /* Progress */
+  .game-progress { text-align: center; margin-bottom: 22px; }
+  .progress-bar-wrap {
+    height: 6px; background: rgba(255,255,255,0.08); border-radius: 99px; overflow: hidden; margin-top: 8px;
+  }
+  .progress-bar-fill {
+    height: 100%; border-radius: 99px;
+    background: linear-gradient(90deg, #FFD700, #00E676);
+    transition: width .4s cubic-bezier(.34,1.56,.64,1);
+  }
+  .progress-text { font-size: 13px; color: rgba(200,210,255,0.5); }
+
+  /* Continent drop zones */
+  .drop-zones {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px;
+  }
+  .drop-zone {
+    min-height: 160px; border-radius: 20px; padding: 14px;
+    border: 2px dashed rgba(255,255,255,0.15);
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(16px);
+    transition: all .25s ease;
+    display: flex; flex-direction: column;
+  }
+  .drop-zone.dragover {
+    border-color: rgba(255,215,0,0.6);
+    background: rgba(255,215,0,0.06);
+    box-shadow: 0 0 30px rgba(255,215,0,0.15);
+    transform: scale(1.01);
+  }
+  .drop-zone.correct-flash {
+    border-color: rgba(0,230,118,0.8) !important;
+    background: rgba(0,230,118,0.08) !important;
+    box-shadow: 0 0 30px rgba(0,230,118,0.2) !important;
+  }
+  .drop-zone.wrong-flash {
+    border-color: rgba(255,23,68,0.8) !important;
+    background: rgba(255,23,68,0.08) !important;
+    box-shadow: 0 0 30px rgba(255,23,68,0.2) !important;
+  }
+  .dz-header {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 12px; flex-shrink: 0;
+  }
+  .dz-emoji { font-size: 22px; }
+  .dz-name { font-size: 13px; font-weight: 800; color: #fff; }
+  .dz-sub { font-size: 11px; color: rgba(200,210,255,0.4); margin-top: 1px; }
+  .dz-flags { display: flex; flex-wrap: wrap; gap: 6px; min-height: 60px; flex: 1; align-content: flex-start; }
+
+  /* Flag pool */
+  .flag-pool {
+    display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    padding: 18px; background: rgba(255,255,255,0.03);
+    border-radius: 20px; border: 1px solid rgba(255,255,255,0.08);
+    min-height: 90px;
+  }
+
+  /* Flag card */
+  .flag-card {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; width: 80px;
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 14px; padding: 10px 6px 8px;
+    cursor: grab; user-select: none;
+    transition: transform .2s cubic-bezier(.34,1.56,.64,1), box-shadow .2s, opacity .2s;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .flag-card:hover { transform: translateY(-5px) scale(1.08); box-shadow: 0 12px 32px rgba(0,0,0,0.5), 0 0 20px rgba(255,215,0,0.15); }
+  .flag-card.dragging { opacity: 0.4; transform: scale(0.95); cursor: grabbing; }
+  .flag-card.placed { opacity: 1; width: 64px; padding: 7px 4px 6px; }
+  .flag-card.placed:hover { transform: translateY(-4px) scale(1.06); }
+  .flag-card .fc-flag { font-size: 30px; line-height: 1; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.4)); }
+  .flag-card.placed .fc-flag { font-size: 24px; }
+  .flag-card .fc-name { font-size: 9px; color: rgba(200,210,255,0.6); font-weight: 700; text-align: center; line-height: 1.2; max-width: 70px; }
+  .flag-card.placed .fc-name { font-size: 8px; max-width: 56px; }
+  .flag-card.correct { border-color: rgba(0,230,118,0.6); background: rgba(0,230,118,0.1); }
+  .flag-card.wrong { border-color: rgba(255,23,68,0.6); background: rgba(255,23,68,0.1); }
+
+  /* Mid-turn results */
+  .mid-results {
+    text-align: center; padding: 24px;
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px; margin-bottom: 20px; backdrop-filter: blur(20px);
+  }
+  .mid-results .mr-title { font-size: 22px; font-weight: 900; color: #fff; margin-bottom: 16px; }
+  .score-ring {
+    width: 120px; height: 120px; margin: 0 auto 16px;
+    border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border: 4px solid;
+  }
+  .score-ring.good { border-color: #00E676; box-shadow: 0 0 30px rgba(0,230,118,0.3); background: rgba(0,230,118,0.05); }
+  .score-ring.ok { border-color: #FFD700; box-shadow: 0 0 30px rgba(255,215,0,0.3); background: rgba(255,215,0,0.05); }
+  .score-ring.bad { border-color: #FF1744; box-shadow: 0 0 30px rgba(255,23,68,0.25); background: rgba(255,23,68,0.05); }
+  .score-ring .sr-num { font-size: 36px; font-weight: 900; color: #fff; }
+  .score-ring .sr-label { font-size: 10px; color: rgba(200,210,255,0.5); letter-spacing: 1px; }
+  .time-taken { font-size: 15px; color: rgba(200,210,255,0.6); margin-bottom: 20px; }
+  .time-taken span { color: #00E5FF; font-weight: 800; }
+  .next-player-btn {
+    padding: 14px 44px; border-radius: 50px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #A78BFA, #7C3AED);
+    color: #fff; font-size: 16px; font-weight: 900; font-family: 'Heebo', sans-serif;
+    box-shadow: 0 8px 28px rgba(124,58,237,0.4);
+    transition: all .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .next-player-btn:hover { transform: scale(1.07) translateY(-3px); }
+
+  /* Final results */
+  .final-results { max-width: 600px; margin: 0 auto; text-align: center; }
+  .final-title {
+    font-size: 38px; font-weight: 900; margin-bottom: 6px;
+    background: linear-gradient(135deg, #FFD700, #FF9500);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .final-subtitle { color: rgba(200,210,255,0.5); font-size: 14px; margin-bottom: 32px; }
+  .players-comparison {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px;
+  }
+  .pc-card {
+    background: rgba(255,255,255,0.05); border: 2px solid rgba(255,255,255,0.1);
+    border-radius: 22px; padding: 24px 18px; position: relative; overflow: hidden;
+    backdrop-filter: blur(20px);
+    transition: transform .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .pc-card.winner {
+    border-color: rgba(255,215,0,0.5);
+    background: rgba(255,215,0,0.06);
+    box-shadow: 0 0 40px rgba(255,215,0,0.15);
+  }
+  .pc-card.winner::before {
+    content: '🏆';
+    position: absolute; top: -6px; right: 50%; transform: translateX(50%);
+    font-size: 32px; filter: drop-shadow(0 0 12px rgba(255,215,0,0.7));
+  }
+  .pc-card .pc-name { font-size: 18px; font-weight: 900; color: #fff; margin-bottom: 4px; margin-top: 16px; }
+  .pc-card .pc-score { font-size: 42px; font-weight: 900; }
+  .pc-card .pc-score-label { font-size: 11px; color: rgba(200,210,255,0.4); letter-spacing: 1px; }
+  .pc-card .pc-time { font-size: 13px; color: rgba(200,210,255,0.6); margin-top: 8px; }
+  .pc-card .pc-time span { color: #00E5FF; font-weight: 800; }
+  .pc-card.p1-card .pc-score { color: #FFD700; }
+  .pc-card.p2-card .pc-score { color: #A78BFA; }
+
+  .winner-banner {
+    padding: 22px; border-radius: 20px; margin-bottom: 24px;
+    background: linear-gradient(135deg, rgba(255,215,0,0.12), rgba(255,149,0,0.08));
+    border: 1px solid rgba(255,215,0,0.3);
+  }
+  .winner-banner .wb-emoji { font-size: 48px; }
+  .winner-banner .wb-text { font-size: 20px; font-weight: 900; color: #FFD700; margin-top: 8px; }
+  .winner-banner .wb-sub { font-size: 14px; color: rgba(200,210,255,0.5); margin-top: 4px; }
+
+  .play-again-btn {
+    padding: 14px 44px; border-radius: 50px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #FFD700, #FF9500);
+    color: #0a0a1a; font-size: 16px; font-weight: 900; font-family: 'Heebo', sans-serif;
+    box-shadow: 0 8px 28px rgba(255,180,0,0.4);
+    transition: all .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  .play-again-btn:hover { transform: scale(1.07) translateY(-3px); }
+
+  @keyframes pop-in {
+    from { transform: scale(0) rotate(-10deg); opacity: 0; }
+    to { transform: scale(1) rotate(0deg); opacity: 1; }
+  }
+  .flag-card { animation: pop-in .35s cubic-bezier(.34,1.56,.64,1) both; }
 </style>
 </head>
 <body>
@@ -492,6 +734,7 @@
   <button onclick="showTab('knockout', this)">⚔️ נוקאאוט</button>
   <button onclick="showTab('road', this)">🏆 הדרך לגמר</button>
   <button onclick="showTab('teams', this)">🌐 48 הנבחרות</button>
+  <button onclick="showTab('game', this)">🎮 משחק</button>
 </nav>
 
 <div class="container">
@@ -584,6 +827,68 @@
   <div id="teams" class="section">
     <input class="search-box" type="text" placeholder="🔍 חפש מדינה..." oninput="filterTeams(this.value)" id="teamsSearch">
     <div id="teams-list-container"></div>
+  </div>
+
+  <!-- GAME -->
+  <div id="game" class="section">
+
+    <!-- LOBBY -->
+    <div id="game-lobby" class="game-screen visible">
+      <div class="game-lobby">
+        <div class="game-title">🚩 מיון הדגלים</div>
+        <p>כל שחקן מקבל 10 דגלים מ-2 יבשות שונות ומסדר אותם לקבוצה הנכונה.<br>הכי מהיר והכי מדויק — מנצח!</p>
+        <div class="player-inputs">
+          <div class="player-input-wrap p1-wrap">
+            <label>🟡 שחקן 1</label>
+            <input id="p1-name" type="text" placeholder="שם שחקן 1" value="שחקן 1">
+          </div>
+          <div class="player-input-wrap p2-wrap">
+            <label>🟣 שחקן 2</label>
+            <input id="p2-name" type="text" placeholder="שם שחקן 2" value="שחקן 2">
+          </div>
+        </div>
+        <button class="game-start-btn" onclick="startGame()">⚽ התחל משחק</button>
+        <div class="game-rules">
+          <h4>📋 כללי המשחק</h4>
+          <ul>
+            <li>כל שחקן משחק בתורו בנפרד</li>
+            <li>10 דגלים אקראיים מ-2 יבשות שונות</li>
+            <li>גרור כל דגל לאזור היבשת הנכונה</li>
+            <li>הניקוד משקלל דיוק ומהירות</li>
+            <li>ניתן לגרור בחזרה לבריכה לתיקון</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- PLAY -->
+    <div id="game-play" class="game-screen">
+      <div class="turn-banner" id="turn-banner">
+        <div class="turn-label">תור</div>
+        <div class="turn-name" id="turn-name"></div>
+      </div>
+      <div class="game-timer-wrap">
+        <div class="game-timer" id="game-timer">0:00</div>
+        <div class="game-timer-label">זמן</div>
+      </div>
+      <div class="game-progress">
+        <div class="progress-text" id="progress-text">0 / 10 דגלים מוינו</div>
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progress-fill" style="width:0%"></div></div>
+      </div>
+      <div class="drop-zones" id="drop-zones"></div>
+      <div class="flag-pool" id="flag-pool"></div>
+    </div>
+
+    <!-- MID RESULTS (after player 1) -->
+    <div id="game-mid" class="game-screen">
+      <div class="mid-results" id="mid-results-content"></div>
+    </div>
+
+    <!-- FINAL RESULTS -->
+    <div id="game-final" class="game-screen">
+      <div class="final-results" id="final-results-content"></div>
+    </div>
+
   </div>
 
 </div>
@@ -1179,6 +1484,445 @@ renderBracket();
 fetchAndRenderBracket();
 renderNextMatch();
 setInterval(renderNextMatch, 60000); // update every minute
+
+// ══════════════════════════════════
+//  FLAG SORTING GAME
+// ══════════════════════════════════
+
+const GAME_CONFS = [
+  {
+    id: 'UEFA', name: 'UEFA – אירופה', emoji: '🌍', color: '#2979FF',
+    teams: [
+      {name:'ספרד',flag:'🇪🇸'},{name:'צרפת',flag:'🇫🇷'},{name:'אנגליה',flag:'🏴󠁧󠁢󠁥󠁮󠁧󠁿'},
+      {name:'גרמניה',flag:'🇩🇪'},{name:'הולנד',flag:'🇳🇱'},{name:'פורטוגל',flag:'🇵🇹'},
+      {name:'בלגיה',flag:'🇧🇪'},{name:'קרואטיה',flag:'🇭🇷'},{name:'שוויץ',flag:'🇨🇭'},
+      {name:"צ'כיה",flag:'🇨🇿'},{name:'שוודיה',flag:'🇸🇪'},{name:'נורווגיה',flag:'🇳🇴'},
+      {name:'אוסטריה',flag:'🇦🇹'},{name:'סקוטלנד',flag:'🏴󠁧󠁢󠁳󠁣󠁴󠁿'},{name:'טורקיה',flag:'🇹🇷'},
+      {name:'בוסניה',flag:'🇧🇦'},{name:'אוזבקיסטן',flag:'🇺🇿'},{name:"קוראסאו",flag:'🇨🇼'}
+    ]
+  },
+  {
+    id: 'CONMEBOL', name: 'CONMEBOL – דרום אמריקה', emoji: '🌎', color: '#00E676',
+    teams: [
+      {name:'ברזיל',flag:'🇧🇷'},{name:'ארגנטינה',flag:'🇦🇷'},{name:'קולומביה',flag:'🇨🇴'},
+      {name:'אקוודור',flag:'🇪🇨'},{name:'פרגוואי',flag:'🇵🇾'},{name:'אורוגוואי',flag:'🇺🇾'}
+    ]
+  },
+  {
+    id: 'CONCACAF', name: 'CONCACAF – צ. אמריקה', emoji: '🌎', color: '#FF6D00',
+    teams: [
+      {name:'מקסיקו',flag:'🇲🇽'},{name:'ארצות הברית',flag:'🇺🇸'},{name:'קנדה',flag:'🇨🇦'},
+      {name:"האיטי",flag:'🇭🇹'},{name:'פנמה',flag:'🇵🇦'}
+    ]
+  },
+  {
+    id: 'CAF', name: 'CAF – אפריקה', emoji: '🌍', color: '#FF1744',
+    teams: [
+      {name:'מרוקו',flag:'🇲🇦'},{name:'סנגל',flag:'🇸🇳'},{name:'חוף השנהב',flag:'🇨🇮'},
+      {name:'תוניסיה',flag:'🇹🇳'},{name:'מצרים',flag:'🇪🇬'},{name:'קונגו DR',flag:'🇨🇩'},
+      {name:'דרום אפריקה',flag:'🇿🇦'},{name:"אלג'יריה",flag:'🇩🇿'},{name:'גאנה',flag:'🇬🇭'},
+      {name:'כף ורדה',flag:'🇨🇻'}
+    ]
+  },
+  {
+    id: 'AFC', name: 'AFC – אסיה', emoji: '🌏', color: '#D500F9',
+    teams: [
+      {name:'קוריאה הדרומית',flag:'🇰🇷'},{name:'יפן',flag:'🇯🇵'},{name:'איראן',flag:'🇮🇷'},
+      {name:'ערב הסעודית',flag:'🇸🇦'},{name:'אוסטרליה',flag:'🇦🇺'},{name:'עיראק',flag:'🇮🇶'},
+      {name:'ירדן',flag:'🇯🇴'},{name:'קטאר',flag:'🇶🇦'}
+    ]
+  }
+];
+
+let gState = {
+  p1Name: '', p2Name: '',
+  currentPlayer: 1,
+  confs: [],           // [confA, confB] objects for this round
+  cards: [],           // [{id, name, flag, confId, placedIn, el}]
+  timerInterval: null,
+  startTime: null,
+  elapsed: 0,
+  p1Result: null,      // {score, time}
+  draggingId: null
+};
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickRound() {
+  // Pick 2 random confs that have >=5 teams
+  const eligible = GAME_CONFS.filter(c => c.teams.length >= 5);
+  const idx1 = Math.floor(Math.random() * eligible.length);
+  let idx2;
+  do { idx2 = Math.floor(Math.random() * eligible.length); } while (idx2 === idx1);
+  const confA = eligible[idx1];
+  const confB = eligible[idx2];
+  // 5 from each
+  const teamsA = shuffle(confA.teams).slice(0, 5).map(t => ({...t, confId: confA.id}));
+  const teamsB = shuffle(confB.teams).slice(0, 5).map(t => ({...t, confId: confB.id}));
+  return { confs: [confA, confB], cards: shuffle([...teamsA, ...teamsB]) };
+}
+
+function startGame() {
+  gState.p1Name = document.getElementById('p1-name').value.trim() || 'שחקן 1';
+  gState.p2Name = document.getElementById('p2-name').value.trim() || 'שחקן 2';
+  gState.currentPlayer = 1;
+  gState.p1Result = null;
+  beginTurn();
+}
+
+function beginTurn() {
+  const round = pickRound();
+  gState.confs = round.confs;
+  gState.cards = round.cards.map((c, i) => ({...c, id: 'card-' + i, placedIn: null}));
+  gState.elapsed = 0;
+  gState.startTime = null;
+
+  showGameScreen('game-play');
+  renderPlayScreen();
+}
+
+function showGameScreen(id) {
+  document.querySelectorAll('.game-screen').forEach(s => s.classList.remove('visible'));
+  document.getElementById(id).classList.add('visible');
+}
+
+function renderPlayScreen() {
+  const isP1 = gState.currentPlayer === 1;
+  const name = isP1 ? gState.p1Name : gState.p2Name;
+
+  // Turn banner
+  const banner = document.getElementById('turn-banner');
+  banner.className = 'turn-banner ' + (isP1 ? 'p1' : 'p2');
+  document.getElementById('turn-name').textContent = name;
+
+  // Timer
+  document.getElementById('game-timer').textContent = '0:00';
+  updateProgress();
+
+  // Drop zones
+  const dzWrap = document.getElementById('drop-zones');
+  dzWrap.innerHTML = gState.confs.map(c => `
+    <div class="drop-zone" id="dz-${c.id}"
+      ondragover="dzDragOver(event, '${c.id}')"
+      ondragleave="dzDragLeave(event, '${c.id}')"
+      ondrop="dzDrop(event, '${c.id}')">
+      <div class="dz-header">
+        <span class="dz-emoji">${c.emoji}</span>
+        <div>
+          <div class="dz-name">${c.name}</div>
+          <div class="dz-sub">גרור לכאן דגלי ${c.name.split(' – ')[1] || c.name}</div>
+        </div>
+      </div>
+      <div class="dz-flags" id="dz-flags-${c.id}"></div>
+    </div>
+  `).join('');
+
+  // Flag pool
+  renderFlagPool();
+}
+
+function renderFlagPool() {
+  const pool = document.getElementById('flag-pool');
+  const unplaced = gState.cards.filter(c => !c.placedIn);
+  pool.innerHTML = unplaced.map((c, i) => `
+    <div class="flag-card" id="${c.id}" draggable="true" style="animation-delay:${i*0.04}s"
+      ondragstart="cardDragStart(event, '${c.id}')"
+      ondragend="cardDragEnd(event, '${c.id}')">
+      <div class="fc-flag">${c.flag}</div>
+      <div class="fc-name">${c.name}</div>
+    </div>
+  `).join('');
+
+  // Touch support
+  unplaced.forEach(c => attachTouch(c.id));
+}
+
+function renderPlacedCards(dzId) {
+  const placed = gState.cards.filter(c => c.placedIn === dzId);
+  document.getElementById('dz-flags-' + dzId).innerHTML = placed.map(c => `
+    <div class="flag-card placed" id="${c.id}-placed" draggable="true"
+      ondragstart="cardDragStart(event, '${c.id}')"
+      ondragend="cardDragEnd(event, '${c.id}')">
+      <div class="fc-flag">${c.flag}</div>
+      <div class="fc-name">${c.name}</div>
+    </div>
+  `).join('');
+  placed.forEach(c => {
+    const el = document.getElementById(c.id + '-placed');
+    if (el) el.addEventListener('dragstart', e => cardDragStart(e, c.id));
+  });
+}
+
+// ── Drag & Drop ──
+function cardDragStart(e, id) {
+  if (!gState.startTime) startTimer();
+  gState.draggingId = id;
+  e.dataTransfer.setData('text/plain', id);
+  setTimeout(() => { const el = document.getElementById(id) || document.getElementById(id+'-placed'); if(el) el.classList.add('dragging'); }, 0);
+}
+
+function cardDragEnd(e, id) {
+  const el = document.getElementById(id) || document.getElementById(id+'-placed');
+  if (el) el.classList.remove('dragging');
+}
+
+function dzDragOver(e, dzId) {
+  e.preventDefault();
+  document.getElementById('dz-' + dzId).classList.add('dragover');
+}
+
+function dzDragLeave(e, dzId) {
+  document.getElementById('dz-' + dzId).classList.remove('dragover');
+}
+
+function dzDrop(e, dzId) {
+  e.preventDefault();
+  document.getElementById('dz-' + dzId).classList.remove('dragover');
+  const id = gState.draggingId || e.dataTransfer.getData('text/plain');
+  if (!id) return;
+  placeCard(id, dzId);
+}
+
+// Pool drag-over (to return a card)
+document.addEventListener('DOMContentLoaded', () => {
+  const pool = document.getElementById('flag-pool');
+  if (pool) {
+    pool.addEventListener('dragover', e => e.preventDefault());
+    pool.addEventListener('drop', e => {
+      e.preventDefault();
+      const id = gState.draggingId || e.dataTransfer.getData('text/plain');
+      if (id) returnCardToPool(id);
+    });
+  }
+});
+
+function placeCard(id, dzId) {
+  const card = gState.cards.find(c => c.id === id);
+  if (!card) return;
+  const wasIn = card.placedIn;
+  card.placedIn = dzId;
+
+  // Refresh old zone if it was in a zone
+  if (wasIn && wasIn !== dzId) renderPlacedCards(wasIn);
+  renderPlacedCards(dzId);
+  renderFlagPool();
+  updateProgress();
+
+  // Flash feedback
+  const dz = document.getElementById('dz-' + dzId);
+  const correct = card.confId === dzId;
+  dz.classList.add(correct ? 'correct-flash' : 'wrong-flash');
+  setTimeout(() => { dz.classList.remove('correct-flash', 'wrong-flash'); }, 600);
+
+  checkCompletion();
+}
+
+function returnCardToPool(id) {
+  const card = gState.cards.find(c => c.id === id);
+  if (!card || !card.placedIn) return;
+  const wasIn = card.placedIn;
+  card.placedIn = null;
+  renderPlacedCards(wasIn);
+  renderFlagPool();
+  updateProgress();
+}
+
+// ── Touch drag support ──
+function attachTouch(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  let ghost;
+  el.addEventListener('touchstart', e => {
+    if (!gState.startTime) startTimer();
+    gState.draggingId = id;
+    el.classList.add('dragging');
+    ghost = el.cloneNode(true);
+    ghost.style.cssText = 'position:fixed;z-index:9999;pointer-events:none;opacity:0.85;transform:scale(1.1);';
+    document.body.appendChild(ghost);
+  }, {passive:true});
+  el.addEventListener('touchmove', e => {
+    e.preventDefault();
+    const t = e.touches[0];
+    if (ghost) { ghost.style.left = (t.clientX - 40) + 'px'; ghost.style.top = (t.clientY - 50) + 'px'; }
+    // Highlight drop zone under finger
+    document.querySelectorAll('.drop-zone').forEach(dz => dz.classList.remove('dragover'));
+    const under = document.elementFromPoint(t.clientX, t.clientY);
+    const dz = under && under.closest('.drop-zone');
+    if (dz) dz.classList.add('dragover');
+    const poolEl = document.getElementById('flag-pool');
+    if (poolEl && poolEl.contains(under)) poolEl.style.borderColor = 'rgba(255,215,0,0.5)';
+    else if (poolEl) poolEl.style.borderColor = '';
+  }, {passive:false});
+  el.addEventListener('touchend', e => {
+    el.classList.remove('dragging');
+    if (ghost) { ghost.remove(); ghost = null; }
+    document.querySelectorAll('.drop-zone').forEach(dz => dz.classList.remove('dragover'));
+    const t = e.changedTouches[0];
+    const under = document.elementFromPoint(t.clientX, t.clientY);
+    const dz = under && under.closest('.drop-zone');
+    const poolEl = document.getElementById('flag-pool');
+    if (dz) {
+      const dzId = dz.id.replace('dz-', '');
+      placeCard(id, dzId);
+    } else if (poolEl && poolEl.contains(under)) {
+      returnCardToPool(id);
+    }
+    if (poolEl) poolEl.style.borderColor = '';
+  }, {passive:true});
+}
+
+function updateProgress() {
+  const placed = gState.cards.filter(c => c.placedIn).length;
+  const total = gState.cards.length;
+  document.getElementById('progress-text').textContent = `${placed} / ${total} דגלים מוינו`;
+  document.getElementById('progress-fill').style.width = (placed / total * 100) + '%';
+}
+
+// ── Timer ──
+function startTimer() {
+  gState.startTime = Date.now();
+  gState.timerInterval = setInterval(() => {
+    gState.elapsed = Math.floor((Date.now() - gState.startTime) / 1000);
+    const m = Math.floor(gState.elapsed / 60);
+    const s = gState.elapsed % 60;
+    document.getElementById('game-timer').textContent = `${m}:${s.toString().padStart(2,'0')}`;
+  }, 500);
+}
+
+function stopTimer() {
+  clearInterval(gState.timerInterval);
+  gState.elapsed = gState.startTime ? Math.floor((Date.now() - gState.startTime) / 1000) : 0;
+}
+
+// ── Completion ──
+function checkCompletion() {
+  const allPlaced = gState.cards.every(c => c.placedIn);
+  if (!allPlaced) return;
+  stopTimer();
+  const correct = gState.cards.filter(c => c.placedIn === c.confId).length;
+  const result = { score: correct, time: gState.elapsed };
+
+  if (gState.currentPlayer === 1) {
+    gState.p1Result = result;
+    showMidResults();
+  } else {
+    showFinalResults(result);
+  }
+}
+
+// ── Mid-results (after P1) ──
+function showMidResults() {
+  const r = gState.p1Result;
+  const grade = r.score >= 9 ? 'good' : r.score >= 7 ? 'ok' : 'bad';
+  const m = Math.floor(r.time / 60), s = r.time % 60;
+  document.getElementById('mid-results-content').innerHTML = `
+    <div class="mr-title">✅ סיבוב ${gState.p1Name} הסתיים!</div>
+    <div class="score-ring ${grade}">
+      <div class="sr-num">${r.score}/10</div>
+      <div class="sr-label">תשובות נכונות</div>
+    </div>
+    <div class="time-taken">זמן: <span>${m}:${s.toString().padStart(2,'0')}</span></div>
+    <p style="color:rgba(200,210,255,0.5);font-size:13px;margin-bottom:20px;">
+      עכשיו תור ${gState.p2Name}. ${gState.p2Name} — קדימה!
+    </p>
+    <button class="next-player-btn" onclick="startP2Turn()">
+      ▶ ${gState.p2Name} — תורי!
+    </button>
+  `;
+  showGameScreen('game-mid');
+}
+
+function startP2Turn() {
+  gState.currentPlayer = 2;
+  beginTurn();
+}
+
+// ── Final results ──
+function showFinalResults(p2Result) {
+  const p1 = gState.p1Result;
+  const p2 = p2Result;
+
+  // Winner: higher score wins; on tie, faster wins
+  let winner = null;
+  if (p1.score > p2.score) winner = 1;
+  else if (p2.score > p1.score) winner = 2;
+  else if (p1.time < p2.time) winner = 1;
+  else if (p2.time < p1.time) winner = 2;
+  // else draw
+
+  const fmt = t => { const m = Math.floor(t/60), s = t%60; return `${m}:${s.toString().padStart(2,'0')}`; };
+
+  const winnerName = winner === 1 ? gState.p1Name : winner === 2 ? gState.p2Name : null;
+  let bannerHTML;
+  if (winnerName) {
+    bannerHTML = `
+      <div class="winner-banner">
+        <div class="wb-emoji">🏆</div>
+        <div class="wb-text">${winnerName} מנצח!</div>
+        <div class="wb-sub">${winner === 1 ? 'ניקוד גבוה יותר' + (p1.score === p2.score ? ' — וגם מהיר יותר' : '') : 'ניקוד גבוה יותר' + (p1.score === p2.score ? ' — וגם מהיר יותר' : '')}</div>
+      </div>`;
+  } else {
+    bannerHTML = `
+      <div class="winner-banner" style="background:rgba(0,229,255,0.08);border-color:rgba(0,229,255,0.3)">
+        <div class="wb-emoji">🤝</div>
+        <div class="wb-text" style="color:#00E5FF">תיקו!</div>
+        <div class="wb-sub">ניקוד וזמן זהים — לכבוד!</div>
+      </div>`;
+  }
+
+  document.getElementById('final-results-content').innerHTML = `
+    <div class="final-title">🏁 תוצאות</div>
+    <div class="final-subtitle">מי מיין הכי טוב?</div>
+    ${bannerHTML}
+    <div class="players-comparison">
+      <div class="pc-card p1-card ${winner===1?'winner':''}">
+        <div class="pc-name">${gState.p1Name}</div>
+        <div class="pc-score">${p1.score}/10</div>
+        <div class="pc-score-label">תשובות נכונות</div>
+        <div class="pc-time">זמן: <span>${fmt(p1.time)}</span></div>
+      </div>
+      <div class="pc-card p2-card ${winner===2?'winner':''}">
+        <div class="pc-name">${gState.p2Name}</div>
+        <div class="pc-score">${p2.score}/10</div>
+        <div class="pc-score-label">תשובות נכונות</div>
+        <div class="pc-time">זמן: <span>${fmt(p2.time)}</span></div>
+      </div>
+    </div>
+    <button class="play-again-btn" onclick="resetGame()">🔄 שחק שוב</button>
+  `;
+  showGameScreen('game-final');
+}
+
+function resetGame() {
+  gState.currentPlayer = 1;
+  gState.p1Result = null;
+  showGameScreen('game-lobby');
+}
+
+// Also attach pool drop listener on tab switch
+const origShowTab = showTab;
+window.showTab = function(id, btn) {
+  origShowTab(id, btn);
+  if (id === 'game') {
+    // re-attach pool listeners since DOM was just made active
+    const pool = document.getElementById('flag-pool');
+    if (pool) {
+      pool.addEventListener('dragover', e => e.preventDefault());
+      pool.addEventListener('drop', e => {
+        e.preventDefault();
+        const cid = gState.draggingId || e.dataTransfer.getData('text/plain');
+        if (cid) returnCardToPool(cid);
+      });
+    }
+  }
+};
 </script>
 </body>
 </html>
