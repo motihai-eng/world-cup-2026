@@ -341,6 +341,31 @@
   .match .meta { font-size: 11px; color: rgba(200,210,255,0.5); text-align: left; line-height: 1.7; }
   .match .time { font-size: 13px; color: #FFD700; font-weight: 800; }
 
+  /* ── Match scores ── */
+  .match.finished { border-right: 3px solid rgba(0,230,118,0.5); }
+  .match.finished .time { color: rgba(0,230,118,0.7); }
+  .score-board { display: flex; align-items: center; gap: 10px; justify-content: center; }
+  .score-team { font-weight: 900; font-size: 15px; flex: 1; }
+  .score-team.home { text-align: left; }
+  .score-team.away { text-align: right; }
+  .score-box {
+    display: flex; align-items: center; gap: 6px;
+    background: rgba(0,0,0,0.4); border-radius: 10px; padding: 4px 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+    flex-shrink: 0;
+  }
+  .score-num { font-size: 22px; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .score-num.win { color: #00E676; }
+  .score-num.lose { color: rgba(200,210,255,0.4); }
+  .score-num.draw { color: #FFD700; }
+  .score-dash { color: rgba(200,210,255,0.25); font-size: 14px; margin: 0 2px; }
+  .scorers-line { font-size: 10px; color: rgba(200,210,255,0.45); margin-top: 5px; text-align: center; line-height: 1.5; }
+  .result-badge {
+    display: inline-block; font-size: 9px; font-weight: 800; padding: 2px 7px; border-radius: 50px;
+    letter-spacing: 0.5px; margin-bottom: 2px;
+  }
+  .result-badge.ft { background: rgba(0,230,118,0.15); color: #00E676; border: 1px solid rgba(0,230,118,0.3); }
+
   /* ── Knockout ── */
   .round-section { margin-bottom: 30px; }
   .round-title {
@@ -1152,6 +1177,34 @@ function renderGroups() {
   `).join('');
 }
 
+// ── Match results (Group Stage Day 1–4, June 11–14) ──
+// Keyed by home team name. scorers: array of {name, min, team:'home'|'away'}
+const RESULTS = {
+  'מקסיקו':         { h:2, a:0, scorers:[{n:"קווינ'ונס",m:17,t:'h'},{n:'חימנז',m:62,t:'h'}] },
+  'קוריאה הדרומית': { h:2, a:1, scorers:[] },
+  'קנדה':           { h:1, a:1, scorers:[{n:'לארין',m:55,t:'h'},{n:"לוקיץ'",m:71,t:'a'}] },
+  'קטאר':           { h:1, a:1, scorers:[] },
+  'ברזיל':          { h:1, a:1, scorers:[] },
+  'האיטי':          { h:0, a:1, scorers:[] },
+  'קטאר':           { h:1, a:1, scorers:[] },
+  'ארצות הברית':    { h:4, a:1, scorers:[{n:'בלוגאן',m:22,t:'h'},{n:'בלוגאן',m:44,t:'h'},{n:"ריינה",m:67,t:'h'},{n:'פוליסיק',m:81,t:'h'}] },
+  'אוסטרליה':       { h:2, a:0, scorers:[] },
+  'גרמניה':         { h:7, a:1, scorers:[{n:"האברץ'",m:12,t:'h'},{n:"האברץ'",m:34,t:'h'},{n:'מוזיאלה',m:41,t:'h'},{n:'פולסן',m:48,t:'h'},{n:'אדיימי',m:62,t:'h'},{n:'קנה',m:75,t:'h'},{n:'ווירץ',m:89,t:'h'}] },
+  'חוף השנהב':      { h:1, a:0, scorers:[{n:'דיאלו',m:90,t:'h'}] },
+  'הולנד':          { h:2, a:2, scorers:[{n:'דמפריס',m:18,t:'h'},{n:'גקפו',m:55,t:'h'},{n:'קמאדה',m:88,t:'a'}] },
+  'שוודיה':         { h:5, a:1, scorers:[] },
+};
+
+function matchResult(m) {
+  return RESULTS[m.home] || null;
+}
+
+function scoreClass(teamGoals, oppGoals) {
+  if (teamGoals > oppGoals) return 'win';
+  if (teamGoals < oppGoals) return 'lose';
+  return 'draw';
+}
+
 function renderSchedule() {
   const container = document.getElementById('schedule-list');
   const q = currentSearchQuery.toLowerCase();
@@ -1171,18 +1224,46 @@ function renderSchedule() {
   container.innerHTML = Object.entries(byDate).map(([date, matches]) => `
     <div class="day-block">
       <div class="day-label">📅 ${date}</div>
-      ${matches.map(m => `
-        <div class="match stage-${m.stage}">
-          <span class="stage-badge ${m.badge}">${m.label}</span>
-          <div class="teams">
-            ${m.home}<span class="vs">⚽</span>${m.away}
-          </div>
-          <div class="meta">
-            <div class="time">🕐 ${toIL(m.time)} שע׳ ישראל</div>
-            <div>📍 ${m.venue}</div>
-          </div>
-        </div>
-      `).join('')}
+      ${matches.map(m => {
+        const r = matchResult(m);
+        if (r) {
+          const hClass = scoreClass(r.h, r.a);
+          const aClass = scoreClass(r.a, r.h);
+          const scorersHtml = r.scorers && r.scorers.length
+            ? '<div class="scorers-line">⚽ ' + r.scorers.map(s => `${s.n} ${s.m}'`).join(' · ') + '</div>'
+            : '';
+          return `
+            <div class="match stage-${m.stage} finished">
+              <span class="stage-badge ${m.badge}">${m.label}</span>
+              <div style="text-align:center;margin-bottom:3px"><span class="result-badge ft">סיים · FT</span></div>
+              <div class="score-board">
+                <span class="score-team home">${m.home}</span>
+                <div class="score-box">
+                  <span class="score-num ${hClass}">${r.h}</span>
+                  <span class="score-dash">–</span>
+                  <span class="score-num ${aClass}">${r.a}</span>
+                </div>
+                <span class="score-team away">${m.away}</span>
+              </div>
+              ${scorersHtml}
+              <div class="meta" style="margin-top:6px">
+                <div class="time">✅ ${toIL(m.time)} שע׳ ישראל</div>
+                <div>📍 ${m.venue}</div>
+              </div>
+            </div>`;
+        }
+        return `
+          <div class="match stage-${m.stage}">
+            <span class="stage-badge ${m.badge}">${m.label}</span>
+            <div class="teams">
+              ${m.home}<span class="vs">⚽</span>${m.away}
+            </div>
+            <div class="meta">
+              <div class="time">🕐 ${toIL(m.time)} שע׳ ישראל</div>
+              <div>📍 ${m.venue}</div>
+            </div>
+          </div>`;
+      }).join('')}
     </div>
   `).join('') || '<p style="color:#fff;padding:20px;text-align:center;font-size:18px">😕 לא נמצאו משחקים</p>';
 }
