@@ -1674,55 +1674,161 @@ async function renderMatchMap(home, away, containerId) {
   }
 }
 
-function renderNextMatch() {
+function renderTodayMatches() {
   const wrap = document.getElementById('next-match-wrap');
   if (!wrap) return;
+
   const now = new Date();
-  const upcoming = SCHEDULE.find(m => {
-    const d = getMatchDateTime(m);
-    return d && d > now;
+  const stageColors = { group:'#2196F3', r32:'#9C27B0', r16:'#4CAF50', qf:'#FF9800', sf:'#F44336', final:'#FFD700' };
+
+  // Get today's date in Israel time (Asia/Jerusalem = UTC+3 in summer)
+  const ilNow = new Date(now.toLocaleString('en-US', { timeZone: 'Asia/Jerusalem' }));
+  const todayY = ilNow.getFullYear(), todayM = ilNow.getMonth(), todayD = ilNow.getDate();
+
+  // Compute the true IL calendar date of a match (handles ET→IL midnight crossover)
+  function matchILCalDate(m) {
+    const dm = m.date.match(/(\d+)\s+(יוני|יולי)/);
+    if (!dm) return null;
+    let day = parseInt(dm[1]);
+    const month = (dm[2] === 'יוני' ? 6 : 7) - 1;
+    const tm = m.time.match(/(\d+):(\d+)(am|pm)/i);
+    if (tm) {
+      let h = parseInt(tm[1]);
+      const p = tm[3].toLowerCase();
+      if (p === 'pm' && h !== 12) h += 12;
+      if (p === 'am' && h === 12) h = 0;
+      if (h + 7 >= 24) day += 1; // ET midnight crossover → next IL day
+    }
+    return new Date(2026, month, day);
+  }
+
+  const todayMatches = SCHEDULE.filter(m => {
+    const d = matchILCalDate(m);
+    return d && d.getFullYear() === todayY && d.getMonth() === todayM && d.getDate() === todayD;
   });
 
-  if (!upcoming) {
-    wrap.innerHTML = `<div class="info-box" style="--accent:#FFD700;text-align:center;margin-bottom:20px"><h3>🏆 הטורניר הסתיים! כל הכבוד לאלופים!</h3></div>`;
+  // No matches today → fall back to next upcoming match
+  if (todayMatches.length === 0) {
+    const upcoming = SCHEDULE.find(m => { const d = getMatchDateTime(m); return d && d > now; });
+    if (!upcoming) {
+      wrap.innerHTML = `<div class="info-box" style="--accent:#FFD700;text-align:center;margin-bottom:20px"><h3>🏆 הטורניר הסתיים! כל הכבוד לאלופים!</h3></div>`;
+      return;
+    }
+    // Render single next-match card
+    const accent = stageColors[upcoming.stage] || '#FF8C00';
+    const matchTime = getMatchDateTime(upcoming);
+    const diff = Math.max(0, matchTime - now);
+    const days  = Math.floor(diff / 86400000);
+    const hours = Math.floor((diff % 86400000) / 3600000);
+    const mins  = Math.floor((diff % 3600000) / 60000);
+    wrap.innerHTML = `
+      <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:12px">⚡ המשחק הבא</div>
+      <div style="background:linear-gradient(135deg,${accent}dd,${accent}88);border-radius:20px;padding:20px 22px;box-shadow:0 6px 24px ${accent}44;color:#fff;position:relative;overflow:hidden;margin-bottom:12px">
+        <div style="position:absolute;top:-10px;left:-10px;font-size:70px;opacity:0.07;pointer-events:none">⚽</div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px">
+          <span style="background:rgba(0,0,0,0.3);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:800;letter-spacing:1px">${upcoming.label}</span>
+          <span style="font-size:11px;opacity:0.8">📅 ${upcoming.date.replace(/יום \S+,\s*/,'')} · 🕐 ${toIL(upcoming.time)} שע׳</span>
+        </div>
+        <div style="font-size:20px;font-weight:900;margin-bottom:12px">${upcoming.home} <span style="font-size:14px;opacity:0.7;font-weight:600">נגד</span> ${upcoming.away}</div>
+        <div style="font-size:11px;opacity:0.75;margin-bottom:14px">📍 ${upcoming.venue}</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          ${[['ימים',days],['שעות',hours],['דקות',mins]].map(([l,v]) => `
+            <div style="background:rgba(255,255,255,0.2);border-radius:10px;padding:8px 16px;text-align:center;min-width:54px;backdrop-filter:blur(4px)">
+              <div style="font-size:26px;font-weight:900;line-height:1">${v}</div>
+              <div style="font-size:10px;font-weight:700;opacity:0.9;margin-top:2px">${l}</div>
+            </div>`).join('')}
+        </div>
+        <div id="map-next" style="margin-top:14px;border-radius:10px;overflow:hidden;min-height:70px;background:rgba(0,0,0,0.2);"></div>
+      </div>`;
+    renderMatchMap(upcoming.home, upcoming.away, 'map-next');
     return;
   }
 
-  const matchTime = getMatchDateTime(upcoming);
-  const diff = Math.max(0, matchTime - now);
-  const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-
-  const stageColors = { group:'#2196F3', r32:'#9C27B0', r16:'#4CAF50', qf:'#FF9800', sf:'#F44336', final:'#FFD700' };
-  const accent = stageColors[upcoming.stage] || '#FF8C00';
+  // Build header date label from first match
+  const dateLabel = todayMatches[0].date.replace(/יום \S+,\s*/, '');
 
   wrap.innerHTML = `
-    <div style="background:linear-gradient(135deg,${accent}dd,${accent}88);border-radius:20px;padding:22px 24px;
-                box-shadow:0 6px 24px ${accent}55;color:#fff;margin-bottom:20px;position:relative;overflow:hidden;">
-      <div style="position:absolute;top:-10px;left:-10px;font-size:80px;opacity:0.08;pointer-events:none">⚽</div>
-      <div style="font-size:12px;font-weight:800;letter-spacing:1px;opacity:0.9;margin-bottom:6px;text-transform:uppercase">
-        ⚡ המשחק הבא
-      </div>
-      <div style="font-size:26px;font-weight:900;margin-bottom:6px;text-shadow:0 2px 6px rgba(0,0,0,0.2)">
-        ${upcoming.home} <span style="font-size:16px;opacity:0.75;font-weight:600">נגד</span> ${upcoming.away}
-      </div>
-      <div style="font-size:13px;font-weight:700;opacity:0.95;margin-bottom:4px">
-        📅 ${upcoming.date} &nbsp;·&nbsp; 🕐 ${toIL(upcoming.time)} שע׳ ישראל
-      </div>
-      <div style="font-size:12px;opacity:0.85;margin-bottom:16px">📍 ${upcoming.venue}</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        ${[['ימים', days], ['שעות', hours], ['דקות', mins]].map(([label, val]) => `
-          <div style="background:rgba(255,255,255,0.22);border-radius:12px;padding:10px 18px;text-align:center;min-width:60px;backdrop-filter:blur(4px)">
-            <div style="font-size:30px;font-weight:900;line-height:1">${val}</div>
-            <div style="font-size:11px;font-weight:700;opacity:0.9;margin-top:2px">${label}</div>
-          </div>`).join('')}
-      </div>
-      <div id="match-map" style="margin-top:16px;border-radius:12px;overflow:hidden;min-height:80px;background:rgba(0,0,0,0.25);"></div>
+    <div style="font-size:12px;font-weight:800;letter-spacing:1.5px;color:rgba(255,255,255,0.5);text-transform:uppercase;margin-bottom:14px">
+      ⚽ משחקי היום · ${dateLabel}
     </div>
-  `;
+    ${todayMatches.map((m, i) => {
+      const accent = stageColors[m.stage] || '#FF8C00';
+      const r = matchResult(m);
+      const matchTime = getMatchDateTime(m);
+      const isFinished = !!r;
+      const isUpcoming = !isFinished && matchTime && matchTime > now;
 
-  renderMatchMap(upcoming.home, upcoming.away, 'match-map');
+      let bodyHtml = '';
+
+      if (isFinished) {
+        // Finished match — score + scorers
+        const hClass = scoreClass(r.h, r.a);
+        const aClass = scoreClass(r.a, r.h);
+        const hColor = hClass==='win'?'#00E676':hClass==='lose'?'#aaa':'#FFD700';
+        const aColor = aClass==='win'?'#00E676':aClass==='lose'?'#aaa':'#FFD700';
+        const scorersHtml = r.scorers && r.scorers.length
+          ? `<div style="font-size:11px;opacity:0.82;margin-top:10px;line-height:1.7;direction:rtl">
+               ⚽ ${r.scorers.map(s=>`${s.n} ${s.m}′`).join(' · ')}
+             </div>`
+          : '';
+        bodyHtml = `
+          <div style="text-align:center;margin-bottom:10px">
+            <span style="background:rgba(0,0,0,0.35);border-radius:20px;padding:3px 12px;font-size:11px;font-weight:700;letter-spacing:0.5px">✅ סיים · FT</span>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:center;gap:10px">
+            <span style="flex:1;text-align:right;font-size:16px;font-weight:800">${m.home}</span>
+            <div style="display:flex;align-items:center;gap:8px;background:rgba(0,0,0,0.3);border-radius:14px;padding:8px 16px">
+              <span style="font-size:30px;font-weight:900;color:${hColor}">${r.h}</span>
+              <span style="font-size:14px;opacity:0.5;font-weight:500">–</span>
+              <span style="font-size:30px;font-weight:900;color:${aColor}">${r.a}</span>
+            </div>
+            <span style="flex:1;text-align:left;font-size:16px;font-weight:800">${m.away}</span>
+          </div>
+          ${scorersHtml}`;
+      } else if (isUpcoming) {
+        // Upcoming — countdown
+        const diff = Math.max(0, matchTime - now);
+        const days  = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const mins  = Math.floor((diff % 3600000) / 60000);
+        bodyHtml = `
+          <div style="font-size:18px;font-weight:900;text-align:center;margin-bottom:12px">
+            ${m.home} <span style="font-size:13px;opacity:0.7;font-weight:600">נגד</span> ${m.away}
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center">
+            ${[['ימים',days],['שעות',hours],['דקות',mins]].map(([l,v]) => `
+              <div style="background:rgba(255,255,255,0.2);border-radius:10px;padding:8px 14px;text-align:center;min-width:52px;backdrop-filter:blur(4px)">
+                <div style="font-size:26px;font-weight:900;line-height:1">${v}</div>
+                <div style="font-size:10px;font-weight:700;opacity:0.85;margin-top:2px">${l}</div>
+              </div>`).join('')}
+          </div>`;
+      } else {
+        // Time passed, no result yet — "Live"
+        bodyHtml = `
+          <div style="font-size:18px;font-weight:900;text-align:center;margin-bottom:10px">
+            ${m.home} <span style="font-size:13px;opacity:0.7;font-weight:600">נגד</span> ${m.away}
+          </div>
+          <div style="text-align:center">
+            <span style="background:rgba(255,0,0,0.25);border:1px solid rgba(255,80,80,0.5);border-radius:20px;padding:4px 16px;font-size:12px;font-weight:800;letter-spacing:1px">🔴 מתנהל עכשיו</span>
+          </div>`;
+      }
+
+      return `
+        <div style="background:linear-gradient(135deg,${accent}cc,${accent}66);border-radius:18px;padding:18px 20px;
+                    box-shadow:0 4px 18px ${accent}33;color:#fff;margin-bottom:12px;position:relative;overflow:hidden;">
+          <div style="position:absolute;top:-10px;left:-10px;font-size:70px;opacity:0.06;pointer-events:none">⚽</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+            <span style="background:rgba(0,0,0,0.35);border-radius:20px;padding:3px 10px;font-size:10px;font-weight:800;letter-spacing:1px">${m.label}</span>
+            <span style="font-size:11px;opacity:0.8">🕐 ${toIL(m.time)} שע׳ ישראל</span>
+            <span style="font-size:11px;opacity:0.65;margin-right:auto">📍 ${m.venue.split(',')[0]}</span>
+          </div>
+          ${bodyHtml}
+          <div id="map-today-${i}" style="margin-top:14px;border-radius:10px;overflow:hidden;min-height:70px;background:rgba(0,0,0,0.2);"></div>
+        </div>`;
+    }).join('')}`;
+
+  // Render each match map
+  todayMatches.forEach((m, i) => renderMatchMap(m.home, m.away, `map-today-${i}`));
 }
 
 renderGroups();
@@ -1731,8 +1837,8 @@ renderKnockout();
 renderTeams();
 renderBracket();
 fetchAndRenderBracket();
-renderNextMatch();
-setInterval(renderNextMatch, 60000); // update every minute
+renderTodayMatches();
+setInterval(renderTodayMatches, 60000); // refresh every minute
 
 // ══════════════════════════════════
 //  FLAG SORTING GAME
